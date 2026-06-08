@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Laboratorio de fenómenos | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero"><div><span class="theory-kicker"><i class="bi bi-flask me-2"></i>Aprendizaje aplicado</span><h1>Laboratorio de fenómenos</h1><p>Este laboratorio reúne modelos que se pueden explicar con ecuaciones diferenciales. Cada fenómeno tiene contexto, variable principal, ecuación, solución, gráfica e interpretación.</p></div><div class="hero-learning-panel"><div class="mini-orbit"></div><h4>Método de lectura</h4><p>Contexto → Variables → Ecuación → Solución → Gráfica → Interpretación.</p></div></section>
+
+{% set fenomenos = [
+  ('Enfriamiento de café','Una bebida caliente pierde temperatura hasta acercarse al ambiente.','T(t): temperatura, T_a: ambiente, k: constante de enfriamiento','dT/dt=-k(T-T_a)','T(t)=T_a+(T_0-T_a)e^{-kt}','enfriamiento_cafe.png','La curva baja rápido al inicio y luego se estabiliza cerca de la temperatura ambiente.'),
+  ('Presión atmosférica','La presión disminuye al aumentar la altura.','P(h): presión, h: altura, c: constante positiva','dP/dh=-cP','P(h)=P_0e^{-ch}','presion_altura.png','La presión cae de manera exponencial; por eso a gran altura se siente menos presión.'),
+  ('Distribución de temperatura','La ecuación de calor estudia cómo se distribuye la temperatura en una región.','u(x,y,t): temperatura en una posición y tiempo','∂u/∂t=α∇²u','Modelo parcial dependiente del contexto','calor_distribucion.png','Permite comprender difusión de calor, no solo una curva temporal.'),
+  ('Carbono-14','Un resto orgánico pierde C-14 con el paso de los años.','N(t): cantidad restante, k: constante de decaimiento','dN/dt=-kN','N(t)=N_0e^{-kt}','curvas_nivel_exactas.png','El porcentaje restante permite estimar edad con logaritmos.')
+] %}
+<div class="row g-4">
+{% for titulo,contexto,variables,ecuacion,solucion,img,interpretacion in fenomenos %}
+  <div class="col-lg-6">
+    <div class="visual-lab-card h-100 reveal-card">
+      <img src="{{ url_for('static', filename='img/visual_lab/' ~ img) }}" alt="{{ titulo }}">
+      <div class="p-4">
+        <h3 class="fw-bold">{{ titulo }}</h3>
+        <p><strong>Contexto:</strong> {{ contexto }}</p>
+        <p><strong>Variables:</strong> {{ variables }}</p>
+        <div class="mini-formula bg-light">\[{{ ecuacion }}\]</div>
+        <p><strong>Solución o forma de análisis:</strong> {{ solucion }}</p>
+        <div class="teacher-speech"><strong>Interpretación:</strong> {{ interpretacion }}</div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+<section class="panel-card mt-5 reveal-card"><h2 class="fw-bold">Por qué este laboratorio mejora el proyecto</h2><p>Porque permite mostrar que las ecuaciones diferenciales no son solamente ejercicios abstractos. Cada modelo tiene un fenómeno, variables, ecuación, solución e interpretación. Esa estructura ayuda a sustentar el proyecto con claridad y hace que el aprendizaje sea más visual.</p></section>
+{% endblock %}

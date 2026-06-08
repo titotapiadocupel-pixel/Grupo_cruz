@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Campos de direcciones | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero"><div><span class="theory-kicker">EDO de primer orden</span><h1>Campos de direcciones</h1><p>Un campo de direcciones muestra pequeñas pendientes en muchos puntos del plano. Antes de resolver una ecuación diferencial, permite observar hacia dónde tienden sus soluciones, si crecen, disminuyen, se estabilizan o cambian de comportamiento.</p></div><div class="hero-learning-panel"><div class="mini-orbit"></div><h4>Forma general</h4><div class="formula bg-white text-dark">\[y'=f(x,y)\]</div><p class="mb-0">Cada flecha representa la pendiente que tendría una solución al pasar por ese punto.</p></div></section>
+<div class="row g-4">
+  {% for titulo,img,desc,formula in [
+    ('Campo de direcciones base','campo_direcciones.png','Permite leer pendientes locales antes de resolver la ecuación.','y\'=f(x,y)'),
+    ('Campo logístico','campo_logistico.png','Muestra soluciones que se acercan a una capacidad límite.','y\'=ry(1-y/K)'),
+    ('Campo diferencial no exacto','grafica_campo_no_exacta_detallado.png','Ayuda a visualizar el comportamiento de M=y y N=2x.','M=y,\;N=2x'),
+    ('Curvas y gradiente','curvas_gradiente.png','Combina curvas de nivel con dirección de crecimiento de una función.','\nabla F=(F_x,F_y)')
+  ] %}
+  <div class="col-lg-6"><div class="visual-lab-card h-100 reveal-card"><img src="{{ url_for('static', filename=('img/graficas/' ~ img) if img.startswith('grafica_') else ('img/visual_lab/' ~ img)) }}" alt="{{titulo}}"><div class="p-4"><h3 class="fw-bold">{{titulo}}</h3><p>{{desc}}</p><div class="mini-formula bg-light">\[{{formula}}\]</div></div></div></div>
+  {% endfor %}
+</div>
+<section class="panel-card mt-4 reveal-card"><h2 class="fw-bold">Cómo explicarlo en clase</h2><p>Un campo de direcciones funciona como un mapa de pendientes. Si una solución pasa por un punto, debe seguir la dirección indicada por la flecha cercana. Esto ayuda a estudiar ecuaciones diferenciales incluso antes de hallar una fórmula cerrada.</p><div class="teacher-speech"><strong>Idea para presentar:</strong> las flechas muestran el comportamiento local y las curvas muestran trayectorias posibles del modelo.</div></section>
+{% endblock %}

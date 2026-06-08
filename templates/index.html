@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Inicio | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-5 reveal-card visual-hero home-hero-plus">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-stars me-2"></i>Python + SymPy + Visual Lab</span>
+    <h1>ChronoCarbon: ecuaciones diferenciales aplicadas</h1>
+    <p>Plataforma educativa desarrollada en Python para estudiar ecuaciones diferenciales exactas, no exactas, modelos de Carbono-14, gráficas 2D y 3D, campos de direcciones, biblioteca académica y misiones de aprendizaje. El propósito es que el estudiante pueda leer, practicar, resolver, verificar y explicar.</p>
+    <div class="d-flex gap-3 flex-wrap mt-3">
+      <a href="/calculadora" class="btn btn-warning btn-lg"><i class="bi bi-calculator me-2"></i>Resolver problemas</a>
+      <a href="/modelos-visuales" class="btn btn-outline-light btn-lg"><i class="bi bi-box me-2"></i>Visual Lab</a>
+      <a href="/manual" class="btn btn-outline-light btn-lg"><i class="bi bi-compass me-2"></i>Manual de uso</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Ruta de aprendizaje</h4>
+    <p class="mb-2">Teoría → Calculadora → Solver → Gráficas → Biblioteca → Juego → Reporte.</p>
+    <div class="formula bg-white text-dark">\[M(x,y)dx+N(x,y)dy=0\]</div>
+  </div>
+</section>
+
+<div class="row g-4 mb-5">
+  {% for icon,title,txt,color in [
+    ('cpu','Motor SymPy','Cálculo simbólico: derivadas, integrales, simplificación, solución y verificación.','primary'),
+    ('radioactive','Carbono-14','Modelo de decaimiento exponencial con edad, porcentaje, vida media y gráfica.','success'),
+    ('graph-up-arrow','Visual Lab','Superficies 3D, campos de direcciones, mapas de calor y sistemas dinámicos.','info'),
+    ('journal-richtext','Biblioteca','Libros, guías, fuentes académicas y lectura recomendada por tema.','warning')
+  ] %}
+  <div class="col-md-6 col-xl-3"><div class="metric-card reveal-card"><div class="icon-circle text-bg-{{color}}"><i class="bi bi-{{icon}}"></i></div><h5>{{title}}</h5><p>{{txt}}</p></div></div>
+  {% endfor %}
+</div>
+
+<section class="panel-card mb-5 reveal-card">
+  <div class="section-head mb-3"><h2>Qué puede hacer el proyecto</h2><p>ChronoCarbon está dividido en herramientas de cálculo, aprendizaje, visualización y sustentación.</p></div>
+  <div class="row g-3">
+    {% for href,icon,title,txt in [
+      ('/calculadora','calculator','Calculadora simbólica','Resuelve expresiones, derivadas, integrales y ecuaciones con pasos y LaTeX.'),
+      ('/solver','cpu','Solver diferencial','Analiza exactas, no exactas, dsolve y Carbono-14 desde un solo lugar.'),
+      ('/exactas','bezier2','Exactas','Compara derivadas parciales y construye función potencial F(x,y).'),
+      ('/no-exactas','tools','No exactas','Busca factor integrante y explica la transformación del modelo.'),
+      ('/carbono14','radioactive','Carbono-14','Calcula edad o porcentaje restante con explicación del modelo exponencial.'),
+      ('/graficas','bar-chart-line','Gráficas','Muestra curvas 2D, campos, superficies, mapas de calor y modelos visuales.'),
+      ('/biblioteca-inteligente','journal-code','Biblioteca inteligente','Organiza fuentes, libros, módulos, lectura recomendada y bibliotecas Python.'),
+      ('/juego','joystick','Juego educativo','Convierte la práctica en misiones con puntos, pistas y retroalimentación.'),
+      ('/modo-profesor','person-video3','Modo profesor','Resumen para sustentar tecnologías, módulos, pruebas y ruta de demostración.')
+    ] %}
+    <div class="col-md-6 col-xl-4">
+      <a class="module-link" href="{{href}}"><div class="module-card h-100"><i class="bi bi-{{icon}}"></i><h5>{{title}}</h5><p>{{txt}}</p></div></a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mb-5 reveal-card">
+  <div class="section-head"><h2>Modelos visuales destacados</h2><p>Las gráficas ayudan a interpretar lo que una fórmula representa.</p></div>
+  <div class="row g-4">
+    {% for titulo,img,desc,link in [
+      ('Superficie potencial','superficie_potencial_exacta.png','Representa F(x,y) como una superficie y conecta con soluciones implícitas.','/superficies-3d'),
+      ('Campo logístico','campo_logistico.png','Muestra cómo diferentes condiciones iniciales se acercan a una capacidad límite.','/campos-vectoriales'),
+      ('Mapa de calor','superficie_calor_3d.png','Permite visualizar distribución de temperatura en una región.','/laboratorio-fenomenos'),
+      ('Atractor de Rössler','rossler.png','Expone una visión avanzada de sistemas dinámicos y comportamiento no lineal.','/sistemas-dinamicos')
+    ] %}
+    <div class="col-md-6 col-xl-3">
+      <a class="visual-card-link" href="{{link}}"><div class="visual-card h-100"><img src="{{ url_for('static', filename='img/visual_lab/' ~ img) }}" alt="{{titulo}}"><div class="visual-card-body"><h4>{{titulo}}</h4><p>{{desc}}</p></div></div></a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel-card reveal-card">
+  <span class="theory-kicker">Para presentar en clase</span>
+  <h2 class="fw-bold">Demostración recomendada</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Inicio</strong><p>Explica el objetivo general y las tecnologías usadas.</p></div>
+    <div><span>2</span><strong>Exactas</strong><p>Resuelve un ejemplo y muestra el criterio \(M_y=N_x\).</p></div>
+    <div><span>3</span><strong>No exactas</strong><p>Analiza una ecuación y revisa el factor integrante.</p></div>
+    <div><span>4</span><strong>C-14</strong><p>Calcula la edad de una muestra y explica la vida media.</p></div>
+    <div><span>5</span><strong>Visual Lab</strong><p>Muestra superficies, campos y aplicaciones reales.</p></div>
+    <div><span>6</span><strong>Reporte</strong><p>Finaliza con biblioteca, pruebas y reporte imprimible.</p></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+# Bibliotecas complementarias para ampliar ChronoCarbon
+numpy
+scipy
+pandas
+scikit-learn
+
+# Nota:
+# Keras, TensorFlow y PyTorch son opcionales y no son necesarias
+# para ejecutar la versión base del proyecto. Se recomiendan solo
+# si más adelante deseas añadir módulos de IA o análisis avanzado.

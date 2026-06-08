@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Validar expresión | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-spellcheck me-2"></i>Revisión de escritura</span>
+    <h1>Validador de expresiones</h1>
+    <p>Muchos errores en SymPy no son matemáticos, sino de escritura. Esta herramienta revisa una expresión antes de enviarla al solver y muestra correcciones útiles para el estudiante.</p>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Evita errores</h4><p class="mb-0">Corrige <code>x^2</code>, <code>2xy</code>, <code>sen(x)</code> y paréntesis incompletos.</p></div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel-card">
+      <h2 class="fw-bold">Expresión a revisar</h2>
+      <form method="POST">
+        <textarea class="form-control mb-3" rows="5" name="expresion" placeholder="Ejemplo: 2xy + x^2 + sen(x)">{{ expresion or '' }}</textarea>
+        <button class="btn btn-primary btn-lg w-100">Validar escritura</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel-card result-animate">
+      <h2 class="fw-bold">Resultado de la validación</h2>
+      {% if expresion %}
+        <p><strong>Entrada:</strong> <code>{{ expresion }}</code></p>
+        {% if sugerencias %}
+          <div class="modern-notice warning mb-3"><i class="bi bi-exclamation-triangle"></i><div><strong>Se encontraron detalles por corregir.</strong><p class="mb-0">Revisa las sugerencias antes de usar el solver.</p></div></div>
+          <ul class="steps-list">{% for s in sugerencias %}<li>{{ s }}</li>{% endfor %}</ul>
+        {% else %}
+          <div class="modern-notice mb-3"><i class="bi bi-check2-circle"></i><div><strong>No se detectaron problemas comunes.</strong><p class="mb-0">La expresión parece estar bien escrita para SymPy.</p></div></div>
+        {% endif %}
+        <div class="mini-info"><strong>Versión sugerida:</strong><br><code>{{ corregida }}</code></div>
+      {% else %}
+        <p class="text-muted">Escribe una expresión para revisar posibles errores de sintaxis.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

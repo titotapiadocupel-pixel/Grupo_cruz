@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}¿Para qué sirve? | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-compass me-2"></i>Aplicación real de cada módulo</span>
+    <h1>¿Para qué sirve ChronoCarbon?</h1>
+    <p>ChronoCarbon no se hizo solo para mostrar fórmulas. Se pensó como una plataforma de estudio donde el estudiante puede entender la teoría, practicar con ejemplos, comprobar sus resultados y ver aplicaciones reales. La idea es que cada parte del proyecto tenga un propósito claro: enseñar, resolver, verificar y ayudar a sustentar lo aprendido con argumentos sólidos.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/solver"><i class="bi bi-lightning-charge me-2"></i>Usar el solver</a>
+      <a class="btn btn-outline-light btn-lg" href="/calculadora"><i class="bi bi-calculator me-2"></i>Abrir calculadora</a>
+      <a class="btn btn-outline-light btn-lg" href="/biblioteca-inteligente"><i class="bi bi-journal-richtext me-2"></i>Ver biblioteca</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Ruta de uso</h4>
+    <p class="mb-2">Primero leo, luego practico, después verifico y finalmente aplico el modelo en ejercicios o misiones.</p>
+    <div class="formula bg-white text-dark">\[\text{Teoría} \rightarrow \text{Práctica} \rightarrow \text{Verificación} \rightarrow \text{Aplicación}\]</div>
+  </div>
+</section>
+
+<div class="modern-notice mb-4 reveal-card">
+  <i class="bi bi-lightbulb"></i>
+  <div>
+    <strong>Idea central del proyecto:</strong>
+    <p class="mb-0">El valor de ChronoCarbon no está solamente en calcular. Su valor está en mostrar por qué se usa un modelo, cómo se interpreta el resultado, qué error puede cometer el estudiante y cómo se conecta esa respuesta con un problema real.</p>
+  </div>
+</div>
+
+<section class="mb-5 reveal-card">
+  <div class="section-head mb-3">
+    <h2>¿Qué aporta cada módulo?</h2>
+    <p class="text-muted">Aquí se resume el sentido de cada apartado del sistema y la utilidad que tiene dentro del aprendizaje.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-activity"></i></div><h4>Ecuaciones diferenciales</h4><p><strong>Sirven para:</strong> describir fenómenos que cambian con el tiempo o con otra variable.</p><p><strong>En el proyecto:</strong> son la base para crecimiento poblacional, enfriamiento, mezclas, circuitos y Carbono-14.</p><div class="glossary-warning">Ejemplo: si una población cambia con el tiempo, una ecuación diferencial puede representar ese cambio.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-bezier"></i></div><h4>Ecuaciones exactas</h4><p><strong>Sirven para:</strong> encontrar una función potencial \(F(x,y)\) cuando se cumple la condición \(M_y=N_x\).</p><p><strong>En el proyecto:</strong> el estudiante verifica la condición, integra y obtiene la solución implícita.</p><div class="glossary-warning">Ejemplo: construir una solución del tipo \(F(x,y)=C\).</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-tools"></i></div><h4>No exactas</h4><p><strong>Sirven para:</strong> aprender que no siempre un problema viene listo, y que a veces hay que corregirlo con un factor integrante.</p><p><strong>En el proyecto:</strong> SymPy compara derivadas parciales, busca un factor e intenta volver exacta la ecuación.</p><div class="glossary-warning">Ejemplo: una ecuación puede no ser exacta al principio y volverse exacta después de transformarla.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-radioactive"></i></div><h4>Carbono-14</h4><p><strong>Sirve para:</strong> estimar la edad de restos orgánicos mediante decaimiento exponencial.</p><p><strong>En el proyecto:</strong> se usa un modelo real y se interpreta el resultado en años, con apoyo de gráficas y explicaciones.</p><div class="glossary-warning">Ejemplo: si queda el 35% del C-14, se calcula cuánto tiempo ha pasado.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-cpu"></i></div><h4>SymPy</h4><p><strong>Sirve para:</strong> derivar, integrar, simplificar, resolver y verificar expresiones matemáticas.</p><p><strong>En el proyecto:</strong> es el motor matemático que hace posible el solver, la calculadora y el verificador.</p><div class="glossary-warning">Ejemplo: encontrar \(\partial M/\partial y\), integrar \(M\) o convertir un resultado a LaTeX.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-braces-asterisk"></i></div><h4>LaTeX</h4><p><strong>Sirve para:</strong> presentar fórmulas con escritura matemática clara y ordenada.</p><p><strong>En el proyecto:</strong> evita que el resultado se vea como texto crudo de programación y mejora la lectura.</p><div class="glossary-warning">Ejemplo: mostrar \(x^2y+3x+2y^2=C\) en vez de <code>x**2*y+3*x+2*y**2</code>.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div><h4>Gráficas</h4><p><strong>Sirven para:</strong> ver el comportamiento del modelo y no quedarse solo con la fórmula.</p><p><strong>En el proyecto:</strong> ayudan a interpretar crecimiento, decaimiento, enfriamiento y curvas de nivel.</p><div class="glossary-warning">Ejemplo: observar cómo disminuye el Carbono-14 con el paso de los años.</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-controller"></i></div><h4>Juego</h4><p><strong>Sirve para:</strong> convertir la práctica en una experiencia más dinámica y menos repetitiva.</p><p><strong>En el proyecto:</strong> las misiones conectan teoría, cálculo y retroalimentación con puntos y progreso.</p><div class="glossary-warning">Ejemplo: resolver una misión de C-14 o una puerta matemática de exactas.</div></div></div>
+  </div>
+</section>
+
+<section class="panel-card mb-5 reveal-card">
+  <span class="theory-kicker">Aplicaciones reales</span>
+  <h2 class="fw-bold">¿Dónde aparece esto fuera del aula?</h2>
+  <p>No se trata solamente de ejercicios del cuaderno. Muchos de los modelos trabajados en ChronoCarbon nacen de situaciones reales que aparecen en ciencia, ingeniería, economía, salud y medio ambiente.</p>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped use-table align-middle">
+      <thead>
+        <tr>
+          <th>Tema</th>
+          <th>Aplicación real</th>
+          <th>Qué aprende el estudiante</th>
+          <th>Qué puede explicar al mostrar el proyecto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Crecimiento exponencial</strong></td>
+          <td>Población, bacterias, inversión con interés continuo.</td>
+          <td>Que cuando la tasa depende de la cantidad actual, aparece un modelo exponencial.</td>
+          <td>Por qué la solución tiene la forma \(P(t)=P_0e^{kt}\).</td>
+        </tr>
+        <tr>
+          <td><strong>Decaimiento exponencial</strong></td>
+          <td>Carbono-14, medicamentos, intensidad de luz, descarga eléctrica.</td>
+          <td>Que una cantidad puede disminuir proporcionalmente a lo que todavía queda.</td>
+          <td>Por qué se usa \(N(t)=N_0e^{-kt}\) y por qué aparecen logaritmos al despejar.</td>
+        </tr>
+        <tr>
+          <td><strong>Ecuaciones exactas</strong></td>
+          <td>Modelos donde existe una función potencial o una relación implícita conservada.</td>
+          <td>Que resolver no siempre significa despejar \(y\); muchas veces basta con hallar \(F(x,y)=C\).</td>
+          <td>Cómo se construye la función potencial y cómo se valida.</td>
+        </tr>
+        <tr>
+          <td><strong>No exactas</strong></td>
+          <td>Problemas que requieren reorganización o corrección matemática.</td>
+          <td>Que algunos modelos deben transformarse antes de poder resolverse.</td>
+          <td>Qué es un factor integrante y cómo cambia la ecuación.</td>
+        </tr>
+        <tr>
+          <td><strong>Gráficas</strong></td>
+          <td>Análisis visual en ciencia, ingeniería y educación.</td>
+          <td>Que una fórmula gana sentido cuando se observa su comportamiento.</td>
+          <td>Cómo una gráfica confirma la interpretación del modelo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel-card mb-5 reveal-card">
+  <span class="theory-kicker">Herramientas del sistema</span>
+  <h2 class="fw-bold">Bibliotecas y recursos que fortalecen el proyecto</h2>
+  <p>Además de Flask y SymPy, el proyecto puede crecer con otras bibliotecas científicas de Python. Algunas ya se pueden instalar desde <code>requirements.txt</code> para que el sistema quede listo para ampliaciones reales.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>NumPy</strong><br><small>Ayuda a crear arreglos numéricos y a generar puntos para gráficas. Es útil cuando se quiere evaluar un modelo muchas veces de forma rápida.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>SciPy</strong><br><small>Sirve para métodos numéricos y para resolver ecuaciones cuando no conviene hacerlo solo de forma simbólica.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>pandas</strong><br><small>Ayuda a organizar reportes, tablas de progreso, historial de resultados y análisis del desempeño del usuario.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>Matplotlib</strong><br><small>Se usa para generar las gráficas del proyecto y mostrar visualmente el comportamiento de cada modelo.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>SymPy</strong><br><small>Es la biblioteca principal del cálculo simbólico. Permite derivar, integrar, simplificar, resolver y mostrar resultados en LaTeX.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>Flask</strong><br><small>Hace posible la parte web del proyecto: rutas, formularios, sesiones, vistas, navegación y experiencia del usuario.</small></div></div>
+  </div>
+</section>
+
+<section class="panel-card reveal-card">
+  <span class="theory-kicker">Ruta recomendada</span>
+  <h2 class="fw-bold">Cómo aprovechar el proyecto de manera completa</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Empieza por teoría</strong><p>Lee las definiciones, observa ejemplos y reconoce el tipo de ecuación o modelo que vas a trabajar.</p></div>
+    <div><span>2</span><strong>Pasa a la calculadora</strong><p>Practica derivadas, integrales, simplificaciones y escritura correcta de expresiones.</p></div>
+    <div><span>3</span><strong>Usa el módulo específico</strong><p>Entra a exactas, no exactas o Carbono-14 según el tema que estés estudiando.</p></div>
+    <div><span>4</span><strong>Verifica el resultado</strong><p>Compara tu procedimiento con el sistema y revisa si el modelo realmente cumple la condición matemática.</p></div>
+    <div><span>5</span><strong>Consulta la biblioteca</strong><p>Si algo no queda claro, apóyate en libros, apuntes y guías para reforzar el tema con más fundamento.</p></div>
+    <div><span>6</span><strong>Practica y sustenta</strong><p>Termina con el taller, las gráficas y el juego para demostrar que comprendiste y puedes explicar el proceso.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>showToast('Se cargó la guía de uso del proyecto con aplicaciones y herramientas de apoyo.','info'),500));
+</script>
+{% endblock %}

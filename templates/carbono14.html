@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Carbono-14 avanzado | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-radioactive me-2"></i>Datación y decaimiento exponencial</span>
+    <h1>Calculadora avanzada de Carbono-14</h1>
+    <p>Este módulo permite calcular la edad aproximada de una muestra a partir del porcentaje restante de C-14 o estimar cuánto porcentaje queda si ya se conoce la edad. Además, muestra la fórmula del modelo, explica el procedimiento y lo conecta con el concepto de vida media.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="#calculadora-c14" class="btn btn-warning btn-lg"><i class="bi bi-lightning-charge me-2"></i>Calcular muestra</a>
+      <a href="#guia-c14" class="btn btn-outline-light btn-lg"><i class="bi bi-book me-2"></i>Ver explicación</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Modelo base</h4>
+    <p class="mb-2">El Carbono-14 disminuye siguiendo un decaimiento exponencial. La clave del modelo es relacionar el tiempo con la cantidad restante.</p>
+    <div class="formula bg-white text-dark">\[N(t)=N_0e^{-kt},\qquad k=\frac{\ln(2)}{5730}\]</div>
+  </div>
+</section>
+
+<div class="row g-4" id="calculadora-c14">
+  <div class="col-xl-4 col-lg-5">
+    <div class="panel-card sticky-lg-top reveal-card" style="top:90px">
+      <span class="badge bg-success-subtle text-success mb-2">Entrada de datos</span>
+      <h2 class="fw-bold">Datos de la muestra</h2>
+      <p class="text-muted">Completa los campos y el sistema te dará un resultado acompañado de fórmula, interpretación, pasos y gráfica.</p>
+
+      <form method="POST">
+        <label class="form-label">Nombre de la muestra</label>
+        <input class="form-control form-control-lg mb-3" name="nombre_muestra" value="{{ request.form.get('nombre_muestra','Hueso arqueológico') }}">
+
+        <label class="form-label">¿Qué deseas calcular?</label>
+        {% set modo = request.form.get('modo_c14','edad') %}
+        <select class="form-select form-select-lg mb-3" name="modo_c14" id="modoC14Select" onchange="toggleC14Fields()">
+          <option value="edad" {% if modo == 'edad' %}selected{% endif %}>Edad desde porcentaje restante</option>
+          <option value="porcentaje" {% if modo == 'porcentaje' %}selected{% endif %}>Porcentaje restante desde edad</option>
+        </select>
+
+        <div id="grupoPorcentaje">
+          <label class="form-label">Porcentaje restante de C-14</label>
+          <input class="form-control form-control-lg mb-3" type="number" step="0.01" min="0.01" max="100" name="porcentaje" value="{{ request.form.get('porcentaje','35') }}">
+        </div>
+
+        <div id="grupoEdad">
+          <label class="form-label">Edad en años</label>
+          <input class="form-control form-control-lg mb-3" type="number" step="0.01" name="edad" value="{{ request.form.get('edad','5730') }}">
+        </div>
+
+        <label class="form-label">Vida media (años)</label>
+        <input class="form-control form-control-lg mb-3" type="number" step="0.01" name="vida_media" value="{{ request.form.get('vida_media','5730') }}">
+
+        <button class="btn btn-success btn-lg w-100 fw-bold"><i class="bi bi-calculator me-2"></i>Calcular</button>
+      </form>
+
+      <div class="mt-4">
+        <h5 class="fw-bold">Ejemplos rápidos</h5>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-outline-dark text-start" onclick="loadC14('edad','35','5730','5730')"><strong>Ejemplo 1:</strong> 35% restante</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="loadC14('edad','50','5730','5730')"><strong>Ejemplo 2:</strong> 50% restante (una vida media)</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="loadC14('porcentaje','35','11460','5730')"><strong>Ejemplo 3:</strong> porcentaje después de 11460 años</button>
+        </div>
+      </div>
+
+      <div class="math-side-note mt-4">
+        <strong><i class="bi bi-info-circle me-2"></i>Recuerda:</strong><br>
+        <small>Si queda 50% del C-14, la edad debe ser aproximadamente una vida media, es decir, 5730 años. Esa es una buena forma de verificar si el resultado tiene sentido.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8 col-lg-7">
+    {% if resultado %}
+    <div class="result-hero result-animate mb-4 reveal-card">
+      <h5 class="mb-2">Resultado principal</h5>
+      <div class="age-number">{{ resultado.resultado }}</div>
+      <p class="mb-2">{{ resultado.unidad }}</p>
+      <p class="mb-0">{{ resultado.interpretacion }}</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-lg-6">
+        <div class="panel-card h-100 reveal-card">
+          <h4 class="fw-bold">Modelo y procedimiento</h4>
+          <div class="formula">\[\frac{dN}{dt}=-kN\]</div>
+          <div class="formula">\[N(t)=N_0e^{-kt}\]</div>
+          <div class="formula">\[{{ resultado.latex }}\]</div>
+          {% if resultado.verificacion is defined %}
+          <div class="modern-notice mb-3">
+            <i class="bi bi-check2-circle"></i>
+            <div><strong>Verificación rápida:</strong><p class="mb-0">Al sustituir el resultado se recupera aproximadamente <strong>{{ resultado.verificacion }}</strong>{% if resultado.modo == 'edad' %}% del porcentaje original{% endif %}.</p></div>
+          </div>
+          {% endif %}
+          <h5 class="fw-bold">Paso a paso</h5>
+          <ol class="steps-list mb-0">
+            {% for p in resultado.pasos %}<li>{{ p }}</li>{% endfor %}
+          </ol>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="panel-card h-100 reveal-card">
+          <h4 class="fw-bold">Interpretación visual</h4>
+          <img class="img-fluid rounded-4 mb-3" src="{{ url_for('static', filename='img/graficas/grafica_c14.png') }}" alt="Gráfica de decaimiento Carbono-14">
+          <p class="small text-muted">La curva muestra cómo el Carbono-14 disminuye con el paso del tiempo. El descenso no es lineal: al inicio baja más rápido y luego continúa reduciéndose de manera exponencial.</p>
+          <div class="teacher-speech"><strong>Explicación sencilla:</strong> cuanto menos C-14 queda en una muestra, más antigua suele ser. Por eso este modelo utiliza logaritmos cuando se despeja el tiempo.</div>
+          <div class="mini-info mt-3"><strong>Dato importante:</strong><br><small>La vida media del C-14 es de 5730 años. Esto significa que en ese tiempo la cantidad se reduce a la mitad.</small></div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="panel-card reveal-card mb-4">
+      <span class="theory-kicker">Antes del cálculo</span>
+      <h3 class="fw-bold">¿Qué verás aquí?</h3>
+      <div class="row g-3 mt-2">
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Resultado principal</strong><br><small>Edad aproximada o porcentaje restante, según la opción elegida.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Fórmulas del modelo</strong><br><small>Se mostrará la ecuación de decaimiento y el despeje utilizado.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Pasos explicados</strong><br><small>El sistema enseña cómo llega al resultado y no solo muestra el dato final.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Apoyo visual</strong><br><small>Verás una gráfica que ayuda a interpretar el comportamiento exponencial.</small></div></div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-3" id="guia-c14">
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-1-circle"></i></div><h4>Identificar el dato conocido</h4><p>Primero se define si se conoce el porcentaje restante o si se conoce la edad. Ese dato determina qué variable se debe despejar.</p></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-2-circle"></i></div><h4>Usar la vida media</h4><p>La vida media permite calcular la constante \(k\), que es la que conecta el tiempo con el ritmo de decaimiento del C-14.</p><div class="mini-formula bg-light">\[k=\frac{\ln(2)}{5730}\]</div></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-3-circle"></i></div><h4>Despejar la variable buscada</h4><p>Si se busca la edad, se despeja \(t\). Si se busca el porcentaje restante, se sustituye la edad en el modelo.</p></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-4-circle"></i></div><h4>Interpretar el resultado</h4><p>El número obtenido debe leerse en contexto: más años significan menos C-14 restante, y un porcentaje menor suele indicar mayor antigüedad.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card mt-4 reveal-card">
+  <span class="theory-kicker">Aprendizaje y aplicación</span>
+  <h2 class="fw-bold">¿Qué debe comprender el estudiante?</h2>
+  <div class="row g-4 mt-2">
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué es Carbono-14?</h4><p>Es un isótopo radiactivo que se usa para estimar la edad de restos orgánicos. Con el tiempo su cantidad disminuye, y esa reducción puede modelarse matemáticamente.</p><div class="glossary-warning">Error común: usar el porcentaje como 35 en la fórmula, cuando debe convertirse a 0.35 si se trabaja como proporción.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Por qué sirve este modelo?</h4><p>Porque conecta una situación real con una ecuación diferencial sencilla de decaimiento exponencial. Esto permite ver cómo la matemática se aplica en arqueología y ciencias naturales.</p><div class="glossary-warning">Para exponer: menciona que el proyecto no inventa el contexto, sino que usa un modelo real conocido.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué aporta ChronoCarbon?</h4><p>No solo calcula la edad o el porcentaje. También explica el proceso, verifica el resultado y lo acompaña con una representación gráfica para entenderlo mejor.</p><div class="glossary-warning">Eso convierte el cálculo en una experiencia de aprendizaje y no solo en una respuesta automática.</div></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function toggleC14Fields(){
+  const modo = document.getElementById('modoC14Select').value;
+  const gp = document.getElementById('grupoPorcentaje');
+  const ge = document.getElementById('grupoEdad');
+  if(modo === 'edad'){
+    gp.style.display = 'block';
+    ge.style.display = 'block';
+  } else {
+    gp.style.display = 'none';
+    ge.style.display = 'block';
+  }
+}
+function loadC14(modo, porcentaje, edad, vida){
+  document.getElementById('modoC14Select').value = modo;
+  toggleC14Fields();
+  const form = document.querySelector('#calculadora-c14 form');
+  form.querySelector('input[name="porcentaje"]').value = porcentaje;
+  form.querySelector('input[name="edad"]').value = edad;
+  form.querySelector('input[name="vida_media"]').value = vida;
+  showToast('Ejemplo de Carbono-14 cargado. Ya puedes calcularlo.','success');
+}
+document.addEventListener('DOMContentLoaded',()=>{toggleC14Fields();setTimeout(()=>showToast('Módulo de Carbono-14 listo: calcula, interpreta y verifica la muestra.','info'),500);});
+</script>
+{% endblock %}

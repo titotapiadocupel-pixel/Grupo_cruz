@@ -1,0 +1,24 @@
+<div class="modal fade" id="tourModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content tour-modal">
+      <div class="modal-body p-4 p-lg-5">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="tour-icon"><i class="bi bi-compass"></i></div>
+          <div><span class="text-uppercase small fw-bold text-info">Ruta sugerida</span><h3 class="fw-black mb-0">Bienvenido a ChronoCarbon</h3></div>
+        </div>
+        <p class="text-muted">Para aprender mejor, sigue esta ruta: teoría, derivadas/integrales, solver, taller, gráficas y juego. La idea no es memorizar: es explorar, equivocarse, corregir y comprender.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-md-3"><div class="tour-step"><span>1</span><strong>Teoría</strong><small>Lee modelos y pasos.</small></div></div>
+          <div class="col-md-3"><div class="tour-step"><span>2</span><strong>SymPy</strong><small>Prueba derivadas e integrales.</small></div></div>
+          <div class="col-md-3"><div class="tour-step"><span>3</span><strong>Solver</strong><small>Resuelve y analiza.</small></div></div>
+          <div class="col-md-3"><div class="tour-step"><span>4</span><strong>Juego</strong><small>Aplica en misiones.</small></div></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="/guia-uso" class="btn btn-warning fw-bold"><i class="bi bi-map me-2"></i>Ver guía de uso</a>
+          <a href="/teoria" class="btn btn-outline-dark"><i class="bi bi-book me-2"></i>Ir a teoría</a>
+          <button type="button" class="btn btn-light ms-auto" data-bs-dismiss="modal" id="tourDontShow">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

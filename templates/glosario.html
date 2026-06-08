@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Glosario | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-journal-text me-2"></i>Conceptos clave</span>
+    <h1>Glosario explicado de ChronoCarbon</h1>
+    <p>Este glosario no solo define palabras: explica para qué sirven, cómo se usan en el proyecto y qué error común debe evitar el estudiante.</p>
+  </div>
+  <div class="hero-learning-panel"><strong>Aprender vocabulario también es resolver mejor.</strong><p class="mb-0">Si entiendes el concepto, el procedimiento se vuelve más claro y más fácil de aplicar.</p></div>
+</section>
+
+{% set groups = {
+'Matemática base':[
+('Ecuación diferencial','Ecuación que contiene derivadas de una función desconocida.','Describe cambios: crecimiento, enfriamiento o decaimiento.','Confundirla con una ecuación algebraica común.'),
+('Derivada','Razón de cambio de una cantidad respecto a otra.','Permite medir velocidad, crecimiento o disminución.','Derivar respecto a la variable equivocada.'),
+('Integral','Operación relacionada con acumulación y también inversa de derivar.','Se usa para recuperar funciones potenciales y resolver modelos.','Olvidar la constante de integración C.'),
+('EDO','Ecuación diferencial ordinaria; usa derivadas respecto a una sola variable independiente.','Sirve para modelos donde la variable principal suele ser el tiempo.','Pensar que todas las EDO se resuelven con el mismo método.'),
+('Solución general','Familia de soluciones que incluye una constante arbitraria.','Representa muchas curvas posibles antes de aplicar condiciones iniciales.','Creer que una sola curva representa todo el fenómeno.'),
+('Condición inicial','Dato que permite escoger una solución particular.','Ejemplo: P(0)=500 o y(0)=3.','No sustituir correctamente el valor inicial.')],
+'Exactas y no exactas':[
+('Exacta','Ecuación diferencial que tiene función potencial F(x,y).','Permite resolver como F(x,y)=C.','No verificar M_y=N_x.'),
+('Función potencial','Función F(x,y) cuya derivada respecto a x es M y respecto a y es N.','Es la solución implícita de una exacta.','Integrar M y olvidarse de g(y).'),
+('No exacta','Ecuación que no cumple directamente M_y=N_x.','Requiere transformación, factor integrante u otro método.','Abandonar el ejercicio sin intentar factor integrante.'),
+('Factor integrante','Expresión que multiplica una no exacta para volverla exacta.','Puede depender de x o de y.','Multiplicar solo una parte de la ecuación y no toda.'),
+('Derivada parcial','Derivada respecto a una variable mientras las demás se consideran constantes.','Se usa para calcular M_y y N_x.','Derivar M respecto a x cuando se necesita M_y.'),
+('Solución implícita','Solución escrita como F(x,y)=C sin despejar necesariamente y.','Muy común en ecuaciones exactas.','Forzar despejes innecesarios.')],
+'Modelos y aplicación':[
+('Carbono-14','Isótopo radiactivo usado para estimar edad de restos orgánicos.','Permite construir misiones de datación arqueológica.','Usar 35 en vez de 0.35 para el porcentaje.'),
+('Vida media','Tiempo necesario para que una cantidad se reduzca al 50%.','En C-14 se usa normalmente 5730 años.','Confundir vida media con edad total de la muestra.'),
+('Decaimiento exponencial','Modelo donde una cantidad disminuye proporcionalmente a lo que queda.','C-14, medicamentos, intensidad de luz o descarga.','Pensar que baja de forma lineal.'),
+('Crecimiento exponencial','Modelo donde una cantidad crece proporcionalmente a su tamaño actual.','Poblaciones, interés continuo o crecimiento bacteriano.','No interpretar el signo de k.'),
+('Modelo matemático','Representación matemática de un fenómeno real.','Conecta contexto, variables, ecuación y solución.','Resolver sin identificar variables.'),
+('Gráfica','Representación visual del comportamiento del modelo.','Ayuda a interpretar crecimiento, decaimiento y curvas de nivel.','Ver la gráfica sin explicar qué significa.')],
+'Tecnología del proyecto':[
+('Python','Lenguaje principal usado para construir la plataforma.','Controla rutas, formularios, lógica, base de datos y cálculos.','Pensar que HTML reemplaza al backend.'),
+('Flask','Framework de Python para crear aplicaciones web.','Permite tener páginas, formularios y rutas como /solver o /juego.','Ejecutar archivos sueltos sin levantar app.py.'),
+('SymPy','Librería de Python para matemáticas simbólicas.','Deriva, integra, simplifica, resuelve y genera LaTeX.','Escribir expresiones sin * o usando ^.'),
+('LaTeX','Sistema de escritura usado para mostrar fórmulas matemáticas de manera profesional.','Muestra resultados como ecuaciones limpias en pantalla.','Confundir LaTeX con el cálculo en sí; solo presenta fórmulas.'),
+('dsolve','Función de SymPy que intenta resolver ecuaciones diferenciales.','Se usa como apoyo cuando se ingresa una EDO general.','Creer que puede resolver absolutamente todas las ecuaciones.'),
+('Base de datos','Sistema donde se guarda información del usuario, historial y biblioteca.','Permite perfiles, progreso, notificaciones y libros PDF.','No iniciar sesión y esperar que se guarde progreso.')]
+} %}
+
+{% for group, terms in groups.items() %}
+<section class="mb-5 reveal-card">
+  <div class="section-head"><h2>{{ group }}</h2><p class="text-muted">Conceptos que necesitas dominar en esta parte del proyecto.</p></div>
+  <div class="row g-3">
+  {% for term,defi,uso,error in terms %}
+    <div class="col-md-6 col-xl-4">
+      <div class="glossary-deep-card h-100">
+        <h4>{{ term }}</h4>
+        <p><strong>Significa:</strong> {{ defi }}</p>
+        <p><strong>Sirve para:</strong> {{ uso }}</p>
+        <div class="glossary-warning"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Cómo estudiar este glosario</h2>
+  <p>Primero lee el significado, luego revisa para qué sirve y finalmente mira el error común. Esa secuencia te prepara para usar el Solver, la Calculadora, el Taller y el Juego con menos fallos.</p>
+  <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" href="/teoria">Ir a teoría</a><a class="btn btn-outline-dark" href="/calculadora">Practicar en calculadora</a><a class="btn btn-outline-dark" href="/errores-comunes">Ver errores comunes</a></div>
+</section>
+{% endblock %}

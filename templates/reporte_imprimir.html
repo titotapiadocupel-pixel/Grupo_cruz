@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Reporte imprimible | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="panel-card reveal-card">
+  <div class="d-flex justify-content-between flex-wrap gap-3 align-items-start">
+    <div>
+      <span class="theory-kicker">Reporte académico</span>
+      <h1 class="fw-bold">Reporte imprimible de ChronoCarbon</h1>
+      <p class="text-muted">Este reporte resume el uso académico del sistema. Puede imprimirse o guardarse como PDF desde el navegador.</p>
+    </div>
+    <button class="btn btn-warning btn-lg" onclick="window.print()"><i class="bi bi-printer me-2"></i>Imprimir / Guardar PDF</button>
+  </div>
+  <hr>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Proyecto</strong><br><small>ChronoCarbon Web</small></div></div>
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Tecnologías</strong><br><small>Python, Flask, SymPy, Matplotlib, base de datos y LaTeX.</small></div></div>
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Propósito</strong><br><small>Aprender ecuaciones diferenciales con teoría, práctica, verificación y misiones.</small></div></div>
+  </div>
+</section>
+
+<section class="panel-card mt-4 reveal-card">
+  <h2 class="fw-bold">Resumen del estudiante</h2>
+  {% if resumen %}
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <tbody>
+        <tr><th>Usuario</th><td>{{ resumen.usuario.nombre }} {{ resumen.usuario.apellido }}</td></tr>
+        <tr><th>Puntos totales</th><td>{{ resumen.usuario.puntos_totales }}</td></tr>
+        <tr><th>Actividades registradas</th><td>{{ resumen.total_actividades }}</td></tr>
+        <tr><th>Misiones correctas</th><td>{{ resumen.misiones_correctas }} de {{ resumen.total_misiones }}</td></tr>
+        <tr><th>Tema más practicado</th><td>{{ resumen.tema_mas_practicado }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted">Inicia sesión para generar un reporte personalizado con progreso, puntos y actividades.</p>
+  {% endif %}
+</section>
+
+<section class="panel-card mt-4 reveal-card">
+  <h2 class="fw-bold">Conclusión para entregar</h2>
+  <p>ChronoCarbon permite estudiar modelos diferenciales desde una experiencia completa: muestra teoría, permite operar con SymPy, verifica resultados, genera gráficas, almacena recursos en biblioteca y convierte la práctica en misiones. Su mayor aporte es que no se queda en entregar una respuesta, sino que acompaña el razonamiento matemático paso a paso.</p>
+</section>
+{% endblock %}

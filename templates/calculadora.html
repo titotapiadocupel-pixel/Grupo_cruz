@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Calculadora simbólica | ChronoCarbon{% endblock %}
+{% block content %}
+<div class="math-solver-hero mb-4">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+      <span class="theory-kicker"><i class="bi bi-calculator me-2"></i>Herramienta tipo GeoGebra / Symbolab, hecha en Python</span>
+      <h1>Resolución de problemas matemáticos</h1>
+      <p>Escribe una expresión o ecuación y el sistema la interpreta con SymPy, la resuelve, muestra pasos, verifica el resultado y lo presenta en LaTeX.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="#calculadora" class="btn btn-warning fw-bold"><i class="bi bi-lightning-charge me-2"></i>Probar ahora</a>
+        <a href="/antes-sympy" class="btn btn-outline-light"><i class="bi bi-info-circle me-2"></i>Cómo escribir en SymPy</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="math-hero-card">
+        <h5><i class="bi bi-stars me-2"></i>Qué puede hacer</h5>
+        <div class="row g-2 mt-2">
+          <div class="col-6"><span>Derivar</span></div>
+          <div class="col-6"><span>Integrar</span></div>
+          <div class="col-6"><span>Simplificar</span></div>
+          <div class="col-6"><span>Expandir</span></div>
+          <div class="col-6"><span>Factorizar</span></div>
+          <div class="col-6"><span>Resolver</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4" id="calculadora">
+  <div class="col-lg-5">
+    <div class="panel-card h-100">
+      <h3 class="fw-black mb-3">Entrada matemática</h3>
+      <form method="POST" id="calcForm">
+        <label class="form-label fw-bold">Operación</label>
+        <div class="calc-tabs mb-3">
+          {% for op, label, icon in [('simplificar','Simplificar','braces'),('derivar','Derivar','graph-up'),('integrar','Integrar','area-chart'),('resolver','Resolver','check2-circle'),('expandir','Expandir','arrows-angle-expand'),('factorizar','Factorizar','diagram-3'),('latex','LaTeX','type')] %}
+          <label>
+            <input type="radio" name="operacion" value="{{op}}" {% if operacion==op %}checked{% endif %}>
+            <span><i class="bi bi-{{icon}}"></i>{{label}}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <label class="form-label fw-bold">Expresión o ecuación</label>
+        <textarea class="form-control calc-input mb-2" name="entrada" id="entradaCalc" rows="3" placeholder="Ejemplo: x^2 - 5*x + 6 = 0">{{ entrada or 'x^2 - 5*x + 6 = 0' }}</textarea>
+        <div class="small text-muted mb-3">Puedes escribir <code>x^2</code>, <code>2xy</code>, <code>sen(x)</code>. El sistema intenta convertirlo a formato SymPy correcto.</div>
+
+        <div class="row g-2">
+          <div class="col-md-4"><label class="form-label">Variable</label><select class="form-select" name="variable"><option value="x" {% if variable=='x' %}selected{% endif %}>x</option><option value="y" {% if variable=='y' %}selected{% endif %}>y</option><option value="t" {% if variable=='t' %}selected{% endif %}>t</option></select></div>
+          <div class="col-md-4"><label class="form-label">Desde</label><input class="form-control" name="limite_a" value="{{ limite_a or '' }}" placeholder="opcional"></div>
+          <div class="col-md-4"><label class="form-label">Hasta</label><input class="form-control" name="limite_b" value="{{ limite_b or '' }}" placeholder="opcional"></div>
+        </div>
+
+        <h6 class="fw-bold mt-4">Teclado rápido</h6>
+        <div class="keypad mb-3">
+          {% for k in ['x','y','t','+','-','*','/','^','(',')','sqrt()','sin()','cos()','tan()','log()','exp()','= 0','pi'] %}
+          <button type="button" data-insert="{{k}}">{{k}}</button>
+          {% endfor %}
+        </div>
+        <button class="btn btn-warning fw-bold w-100 btn-lg"><i class="bi bi-play-fill me-2"></i>Resolver paso a paso</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="panel-card h-100">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div><h3 class="fw-black">Resultado y explicación</h3><p class="text-muted">Pensado para estudiantes: resultado, verificación, pasos y explicación humana.</p></div>
+        {% if resultado %}<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-dark" onclick="copyTextFrom('calcResult')"><i class="bi bi-copy"></i> Copiar</button><button class="btn btn-sm btn-outline-dark" onclick="exportTxt('calculadora_chronocarbon.txt','calcResult')"><i class="bi bi-filetype-txt"></i> TXT</button></div>{% endif %}
+      </div>
+      <div id="calcResult">
+      {% if resultado %}
+        {% if resultado.sugerencias %}<div class="alert alert-warning"><strong>Correcciones inteligentes:</strong><ul class="mb-0">{% for s in resultado.sugerencias %}<li>{{s}}</li>{% endfor %}</ul></div>{% endif %}
+        <div class="formula">\[{{resultado.latex_entrada}}\]</div>
+        <div class="result-hero my-3"><small>Resultado</small><h2>\[{{resultado.latex_resultado}}\]</h2></div>
+        {% if resultado.verificacion %}<div class="checker-status ok mb-3"><h5><i class="bi bi-shield-check me-2"></i>Verificación</h5><p class="mb-0"><strong>{{resultado.verificacion.metodo}}:</strong> \({{resultado.verificacion.latex}}\)</p></div>{% endif %}
+        <h5 class="fw-bold">Paso a paso</h5><ol class="steps-list">{% for p in resultado.pasos %}<li>{{p}}</li>{% endfor %}</ol>
+        <div class="teacher-speech mt-3"><h5>Explicación para estudiantes</h5><p class="mb-0">{{resultado.ejemplo_docente}}</p></div>
+      {% else %}
+        <div class="empty-state"><div><i class="bi bi-calculator fs-1"></i><h4>Escribe una operación matemática</h4><p>La respuesta aparecerá aquí con LaTeX, pasos y verificación.</p></div></div>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card mt-4">
+  <h3 class="fw-black">Ejemplos listos para probar</h3>
+  <p class="text-muted">Estos ejemplos ayudan a entender la escritura correcta y el tipo de operaciones que el sistema puede resolver.</p>
+  <div class="row g-3">
+    {% for e in ejemplos %}
+    <div class="col-md-6 col-xl-4">
+      <button class="example-pill w-100" data-op="{{e.operacion}}" data-input="{{e.entrada}}" data-var="{{e.variable}}">
+        <strong>{{e.titulo}}</strong><span>{{e.entrada}}</span>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6"><div class="panel-card h-100"><h4 class="fw-bold">¿Por qué sirve dentro de ChronoCarbon?</h4><p>Esta calculadora es el puente entre la teoría y la práctica. Antes, el estudiante veía fórmulas; ahora puede escribirlas, probarlas, equivocarse, corregirlas y verificar el resultado. Eso convierte el error en dato de aprendizaje.</p><ul><li>Apoya derivadas e integrales necesarias para exactas.</li><li>Ayuda a revisar pasos antes de resolver misiones.</li><li>Genera LaTeX para presentar resultados formalmente.</li><li>Sirve como laboratorio de práctica antes del taller o examen.</li></ul></div></div>
+  <div class="col-lg-6"><div class="panel-card h-100"><h4 class="fw-bold">Inspiración de herramientas educativas</h4><p>La idea toma como referencia calculadoras educativas que combinan entrada matemática, resultados y apoyo visual. En ChronoCarbon, la diferencia es que todo queda integrado al proyecto, con Python, SymPy, teoría, misiones y explicación paso a paso.</p><div class="alert alert-info mb-0"><strong>Uso recomendado:</strong> empieza con ejemplos sencillos, revisa las sugerencias de escritura y compara el resultado con la teoría del módulo correspondiente.</div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.keypad button').forEach(btn=>btn.addEventListener('click',()=>{
+ const ta=document.getElementById('entradaCalc'); const val=btn.dataset.insert; const p=ta.selectionStart; ta.value=ta.value.slice(0,p)+val+ta.value.slice(ta.selectionEnd); ta.focus(); ta.selectionStart=ta.selectionEnd=p+val.length;
+}));
+document.querySelectorAll('.example-pill').forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById('entradaCalc').value=btn.dataset.input;
+ document.querySelector(`input[name="operacion"][value="${btn.dataset.op}"]`).checked=true;
+ document.querySelector('select[name="variable"]').value=btn.dataset.var;
+ window.scrollTo({top:document.getElementById('calculadora').offsetTop-80,behavior:'smooth'});
+}));
+</script>
+{% endblock %}

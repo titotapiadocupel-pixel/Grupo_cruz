@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Generador de ejercicios | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-dice-5 me-2"></i>Práctica automática</span>
+    <h1>Generador de ejercicios</h1>
+    <p>Esta herramienta permite crear ejercicios rápidos para practicar exactas, no exactas, Carbono-14, derivadas e integrales. Sirve para estudiar sin depender siempre de los mismos ejemplos del taller.</p>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Idea</h4><p class="mb-0">Generar → resolver → verificar → corregir.</p></div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel-card">
+      <h2 class="fw-bold">Tipo de ejercicio</h2>
+      <form method="POST">
+        <select class="form-select form-select-lg mb-3" name="tipo">
+          <option value="exacta">Ecuación exacta</option>
+          <option value="no_exacta">Ecuación no exacta</option>
+          <option value="c14">Carbono-14</option>
+          <option value="derivada">Derivada</option>
+          <option value="integral">Integral</option>
+        </select>
+        <button class="btn btn-primary btn-lg w-100"><i class="bi bi-magic me-2"></i>Generar ejercicio</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel-card result-animate">
+      <span class="theory-kicker">Ejercicio generado</span>
+      <h2 class="fw-bold">{{ ejercicio.titulo }}</h2>
+      <p>{{ ejercicio.enunciado }}</p>
+      <div class="formula">\[{{ ejercicio.formula }}\]</div>
+      <div class="modern-notice"><i class="bi bi-lightbulb"></i><div><strong>Pista:</strong><p class="mb-0">{{ ejercicio.pista }}</p></div></div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-outline-dark" href="{{ ejercicio.ruta }}">Resolver en el módulo</a>
+        <button class="btn btn-outline-dark" onclick="copyTextFrom('ejGen')">Copiar ejercicio</button>
+      </div>
+      <div id="ejGen" class="visually-hidden">{{ ejercicio.titulo }} - {{ ejercicio.enunciado }} - {{ ejercicio.formula }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

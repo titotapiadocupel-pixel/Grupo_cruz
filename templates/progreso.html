@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Mi progreso | ChronoCarbon{% endblock %}
+{% block content %}
+<div class="section-head"><h1>Mi progreso académico</h1><p>Resumen de avance, misiones, puntos y actividad dentro de la plataforma.</p></div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-3"><div class="metric-card"><span>Puntos totales</span><strong>{{resumen.usuario.puntos_totales or 0}}</strong><i class="bi bi-stars"></i></div></div>
+  <div class="col-lg-3"><div class="metric-card"><span>Misiones completadas</span><strong>{{resumen.misiones_correctas}}/{{resumen.total_misiones}}</strong><i class="bi bi-controller"></i></div></div>
+  <div class="col-lg-3"><div class="metric-card"><span>Actividades</span><strong>{{resumen.total_actividades}}</strong><i class="bi bi-activity"></i></div></div>
+  <div class="col-lg-3"><div class="metric-card"><span>Nivel actual</span><strong class="fs-5">{{resumen.nivel_nombre}}</strong><i class="bi bi-trophy"></i></div></div>
+</div>
+<section class="panel-card mb-4"><div class="d-flex justify-content-between"><h3 class="fw-bold">Progreso de misiones</h3><strong>{{resumen.progreso_pct}}%</strong></div><div class="progress progress-tall"><div class="progress-bar bg-warning text-dark fw-bold" style="width: {{resumen.progreso_pct}}%">{{resumen.progreso_pct}}%</div></div><p class="text-muted mt-3">Tema más practicado: <strong>{{resumen.tema_mas_practicado}}</strong></p></section>
+<section class="panel-card"><h3 class="fw-bold">Actividad reciente</h3><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Fecha</th><th>Módulo</th><th>Acción</th><th>Descripción</th></tr></thead><tbody>{% for h in resumen.historial[:12] %}<tr><td>{{h.fecha_actividad}}</td><td><span class="badge text-bg-info">{{h.modulo}}</span></td><td>{{h.accion}}</td><td>{{h.descripcion}}</td></tr>{% else %}<tr><td colspan="4" class="text-muted">Aún no hay actividad.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

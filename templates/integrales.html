@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Integrales básicas | ChronoCarbon{% endblock %}
+{% block content %}
+<div class="section-head"><h1>Integrales básicas</h1><p>Las integrales son esenciales para resolver ecuaciones exactas y modelos de primer orden.</p></div>
+<div class="row g-4"><div class="col-lg-8"><div class="panel-card"><h3 class="fw-bold">Reglas principales</h3><div class="table-responsive"><table class="table table-striped"><thead><tr><th>Función</th><th>Integral</th><th>Observación</th></tr></thead><tbody><tr><td>\(x^n\)</td><td>\(\frac{x^{n+1}}{n+1}+C\)</td><td>Siempre que \(n\neq -1\).</td></tr><tr><td>\(1/x\)</td><td>\(\ln|x|+C\)</td><td>Caso especial.</td></tr><tr><td>\(e^x\)</td><td>\(e^x+C\)</td><td>Se conserva.</td></tr><tr><td>\(\sin(x)\)</td><td>\(-\cos(x)+C\)</td><td>Ojo con el signo.</td></tr><tr><td>\(\cos(x)\)</td><td>\(\sin(x)+C\)</td><td>Regla directa.</td></tr><tr><td>\(kf(x)\)</td><td>\(k\int f(x)dx\)</td><td>La constante sale.</td></tr></tbody></table></div></div></div><div class="col-lg-4"><div class="panel-card h-100"><h4>Ejemplo con SymPy</h4><div class="code-card"><pre>import sympy as sp
+x = sp.symbols('x')
+f = 3*x**2 + 2
+print(sp.integrate(f, x))</pre></div><p class="mt-3">Resultado: \(x^3+2x+C\)</p><a class="btn btn-primary" href="/sympy-lab">Probar en SymPy Lab</a></div></div></div>
+{% endblock %}

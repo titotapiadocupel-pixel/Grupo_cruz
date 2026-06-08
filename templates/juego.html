@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% block title %}Juego | ChronoCarbon{% endblock %}
+
+{% block content %}
+{% set theme = 'c14' if mision.tipo == 'c14' else ('exacta' if mision.tipo == 'exacta' else 'no-exacta') %}
+{% set mission_img = url_for('static', filename='img/juego/' ~ mision.imagen) %}
+
+<section class="game-stage game-theme-{{ theme }} result-animate">
+    <div class="game-bg-orbit orbit-one"></div>
+    <div class="game-bg-orbit orbit-two"></div>
+
+    <div class="game-topbar">
+        <div>
+            <span class="eyebrow">ChronoCarbon Quest</span>
+            <h1>Centro de misiones</h1>
+            <p>Resuelve retos matemáticos, gana puntos y desbloquea tu avance científico.</p>
+        </div>
+        <div class="player-hud">
+            <div class="hud-item">
+                <i class="bi bi-person-badge"></i>
+                <span>Investigador</span>
+                <strong>{{ usuario_actual.usuario }}</strong>
+            </div>
+            <div class="hud-item gold">
+                <i class="bi bi-stars"></i>
+                <span>Recompensa</span>
+                <strong>+{{ mision.puntos }} pts</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-layout-pro">
+        <aside class="mission-sidebar-pro">
+            <div class="mission-logo-box">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ChronoCarbon">
+                <div>
+                    <strong>ChronoCarbon</strong>
+                    <small>Time · Matter · Discovery</small>
+                </div>
+            </div>
+
+            <h3>Misiones</h3>
+            <div class="mission-roadmap">
+                {% for m in misiones %}
+                <a href="/juego?mision={{ m.id }}" class="mission-step-pro {% if m.id == mision.id %}active{% endif %}">
+                    <span class="step-number">{{ m.id }}</span>
+                    <span class="step-info">
+                        <strong>{{ m.titulo }}</strong>
+                        <small>{% if m.tipo == 'c14' %}Datación C-14{% elif m.tipo == 'exacta' %}Ecuación exacta{% else %}Modelo no exacto{% endif %}</small>
+                    </span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="progress-box">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Progreso académico</span>
+                    <strong>{{ mision.id }}/{{ misiones|length }}</strong>
+                </div>
+                <div class="progress game-progress">
+                    <div class="progress-bar" style="width: {{ (mision.id * 100 / misiones|length)|round(0) }}%"></div>
+                </div>
+                <small>Completa cada misión para fortalecer tu dominio del modelo.</small>
+            </div>
+
+            <div class="mini-tips">
+                <strong><i class="bi bi-lightbulb me-2"></i>Tip rápido</strong>
+                <p>
+                    {% if mision.tipo == 'c14' %}
+                    Convierte el porcentaje a decimal antes de despejar el tiempo.
+                    {% elif mision.tipo == 'exacta' %}
+                    La llave está en comparar las derivadas parciales cruzadas.
+                    {% else %}
+                    Si falla la exactitud, busca un factor integrante que estabilice el modelo.
+                    {% endif %}
+                </p>
+            </div>
+        </aside>
+
+        <main class="mission-scene-pro">
+            <div class="mission-visual-card">
+                <img src="{{ mission_img }}" alt="{{ mision.titulo }}" class="mission-visual-img">
+                <div class="mission-visual-overlay"></div>
+
+                <div class="mission-title-layer">
+                    <span class="mission-tag">MISIÓN {{ mision.id }}</span>
+                    <h2>
+                        {% if mision.tipo == 'c14' %}C-14{% elif mision.tipo == 'exacta' %}Ecuaciones exactas{% else %}Ecuaciones no exactas{% endif %}
+                    </h2>
+                    <p>{{ mision.historia }}</p>
+                </div>
+
+                <div class="mission-floating-stats">
+                    {% if mision.tipo == 'c14' %}
+                    <div class="float-stat"><span>35%</span><small>de C-14</small></div>
+                    <div class="float-stat"><span>5730</span><small>años vida media</small></div>
+                    {% elif mision.tipo == 'exacta' %}
+                    <div class="float-stat"><span>∂M/∂y</span><small>Derivada 1</small></div>
+                    <div class="float-stat"><span>∂N/∂x</span><small>Derivada 2</small></div>
+                    {% else %}
+                    <div class="float-stat danger"><span>≠</span><small>No exactitud</small></div>
+                    <div class="float-stat"><span>μ</span><small>Factor integrante</small></div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mission-command-panel" id="mission-console">
+                <div class="command-header">
+                    <div>
+                        <span class="badge rounded-pill text-bg-warning">Reto activo</span>
+                        <h3>{{ mision.titulo }}</h3>
+                    </div>
+                    <span class="difficulty-pill">
+                        {% if mision.tipo == 'c14' %}Aplicación real{% elif mision.tipo == 'exacta' %}Derivadas parciales{% else %}Factor integrante{% endif %}
+                    </span>
+                </div>
+
+                <div class="challenge-box">
+                    <i class="bi bi-crosshair"></i>
+                    <div>
+                        <strong>Objetivo de la misión</strong>
+                        <p>{{ mision.reto }}</p>
+                    </div>
+                </div>
+
+                <div class="formula-grid">
+                    {% if mision.tipo == 'c14' %}
+                    <div><small>Modelo</small><strong>dN/dt = -kN</strong></div>
+                    <div><small>Solución</small><strong>N(t)=N₀e⁻ᵏᵗ</strong></div>
+                    <div><small>Respuesta esperada</small><strong>Años aproximados</strong></div>
+                    {% elif mision.tipo == 'exacta' %}
+                    <div><small>M(x,y)</small><strong>{{ mision.M }}</strong></div>
+                    <div><small>N(x,y)</small><strong>{{ mision.N }}</strong></div>
+                    <div><small>Criterio</small><strong>∂M/∂y = ∂N/∂x</strong></div>
+                    {% else %}
+                    <div><small>M(x,y)</small><strong>{{ mision.M }}</strong></div>
+                    <div><small>N(x,y)</small><strong>{{ mision.N }}</strong></div>
+                    <div><small>Criterio</small><strong>∂M/∂y ≠ ∂N/∂x</strong></div>
+                    {% endif %}
+                </div>
+
+                <form method="POST" class="answer-form-pro">
+                    <label class="form-label fw-bold">Tu respuesta</label>
+                    <div class="answer-row">
+                        <input class="form-control form-control-lg" name="respuesta" placeholder="{% if mision.tipo == 'c14' %}Ejemplo: 8683{% elif mision.tipo == 'exacta' %}Escribe: exacta{% else %}Escribe: no exacta{% endif %}" required>
+                        <button class="btn btn-warning btn-lg verify-btn">
+                            <i class="bi bi-lightning-charge-fill me-2"></i>Verificar
+                        </button>
+                        <button type="button" class="btn btn-outline-light btn-lg hint-btn-pro" id="hintBtn">
+                            <i class="bi bi-lightbulb me-2"></i>Pista
+                        </button>
+                    </div>
+                </form>
+
+                <div id="hintBox" class="hint-box-pro d-none">
+                    <div class="hint-title"><i class="bi bi-unlock me-2"></i>Pistas desbloqueadas</div>
+                    <ol>
+                        {% for p in mision.pistas %}<li>{{ p }}</li>{% endfor %}
+                    </ol>
+                </div>
+
+                {% if resultado %}
+                <div class="mission-feedback {% if resultado.correcto %}success{% else %}danger{% endif %}" data-result="{% if resultado.correcto %}success{% else %}danger{% endif %}">
+                    <div class="feedback-icon">
+                        {% if resultado.correcto %}<i class="bi bi-trophy-fill"></i>{% else %}<i class="bi bi-exclamation-triangle-fill"></i>{% endif %}
+                    </div>
+                    <div>
+                        <h4>{% if resultado.correcto %}¡Misión completada!{% else %}Misión fallida{% endif %}</h4>
+                        <p>{{ resultado.mensaje }}</p>
+                        <small><strong>Respuesta correcta:</strong> {{ resultado.respuesta_correcta }}</small>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+
+        <aside class="mission-hud-pro">
+            <div class="hud-card objective-card">
+                <div class="hud-title"><i class="bi bi-bullseye"></i> Objetivo</div>
+                <p>
+                    {% if mision.tipo == 'c14' %}
+                    Usa el modelo de decaimiento radiactivo para determinar la antigüedad de la muestra.
+                    {% elif mision.tipo == 'exacta' %}
+                    Compara las derivadas parciales de M y N para decidir si existe función potencial.
+                    {% else %}
+                    Determina si la ecuación no es exacta y corrige el modelo con un factor integrante.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="hud-card">
+                <div class="hud-title"><i class="bi bi-lightbulb"></i> Pistas</div>
+                <div class="hud-hints">
+                    {% for p in mision.pistas %}
+                    <div><span>{{ loop.index }}</span><p>{{ p }}</p></div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="hud-card reward-card">
+                <div class="reward-medal"><i class="bi bi-star-fill"></i></div>
+                <div>
+                    <span>Recompensa</span>
+                    <strong>+{{ mision.puntos }} puntos</strong>
+                </div>
+            </div>
+
+            <button class="start-mission-btn" type="button" onclick="document.getElementById('mission-console').scrollIntoView({behavior:'smooth', block:'center'});">
+                Iniciar misión <i class="bi bi-arrow-right"></i>
+            </button>
+        </aside>
+    </div>
+
+    <div class="mission-bottom-strip">
+        <div><i class="bi bi-bank"></i><span>{% if mision.tipo == 'c14' %}Excava el pasado{% elif mision.tipo == 'exacta' %}Compara derivadas{% else %}Detecta el error{% endif %}</span></div>
+        <div><i class="bi bi-atom"></i><span>{% if mision.tipo == 'c14' %}Analiza la ciencia{% elif mision.tipo == 'exacta' %}Resuelve el modelo{% else %}Corrige el modelo{% endif %}</span></div>
+        <div><i class="bi bi-clock-history"></i><span>{% if mision.tipo == 'c14' %}Descubre la verdad{% elif mision.tipo == 'exacta' %}Desbloquea la cámara{% else %}Restaura la cámara{% endif %}</span></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/juego.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Modo profesor | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-person-video3 me-2"></i>Panel para sustentación</span>
+    <h1>Modo profesor</h1>
+    <p>Esta página resume el proyecto para presentarlo de forma clara. Aquí se explica qué problema atiende, qué tecnologías utiliza, qué modelos matemáticos implementa, qué se puede demostrar en clase y cuáles son sus límites.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/pruebas">Ver pruebas</a>
+      <a class="btn btn-outline-light btn-lg" href="/metodos">Métodos soportados</a>
+      <a class="btn btn-outline-light btn-lg" href="/reporte-imprimir">Reporte imprimible</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Idea de presentación</h4>
+    <p class="mb-0">ChronoCarbon une teoría, cálculo simbólico, verificación, biblioteca, gráficas y juego en una sola herramienta educativa.</p>
+  </div>
+</section>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-code-slash"></i></div><h4>Lenguaje principal</h4><p>Python, porque permite unir backend, cálculo simbólico, procesamiento de datos y gráficas en un mismo ecosistema.</p></div></div>
+  <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-cpu"></i></div><h4>Motor matemático</h4><p>SymPy se utiliza para derivar, integrar, simplificar, resolver y convertir resultados a LaTeX.</p></div></div>
+  <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-window"></i></div><h4>Aplicación web</h4><p>Flask organiza las rutas, formularios, sesiones y plantillas que ve el usuario.</p></div></div>
+  <div class="col-md-6 col-xl-3"><div class="feature-deep-card h-100"><div class="feature-icon"><i class="bi bi-database"></i></div><h4>Base de datos</h4><p>Guarda usuarios, historial, biblioteca, notificaciones y progreso académico.</p></div></div>
+</div>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">Qué se puede demostrar en clase</h2>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped use-table">
+      <thead><tr><th>Demostración</th><th>Ruta</th><th>Qué evidencia</th></tr></thead>
+      <tbody>
+        <tr><td>Resolver una ecuación exacta</td><td><code>/exactas</code></td><td>Verificación de \(M_y=N_x\), función potencial y pasos.</td></tr>
+        <tr><td>Analizar una no exacta</td><td><code>/no-exactas</code></td><td>Búsqueda de factor integrante y explicación del método.</td></tr>
+        <tr><td>Calcular Carbono-14</td><td><code>/carbono14</code></td><td>Modelo de decaimiento, vida media, despeje e interpretación.</td></tr>
+        <tr><td>Validar una solución</td><td><code>/verificador</code></td><td>Comprueba \(F_x=M\) y \(F_y=N\).</td></tr>
+        <tr><td>Consultar fuentes</td><td><code>/biblioteca-inteligente</code></td><td>Relación entre libros, teoría y módulos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Guía rápida para demostrar el proyecto</h2>
+  <p>Para presentarlo en clase conviene seguir una ruta corta y clara: abrir el inicio, mostrar la calculadora, resolver una ecuación exacta, analizar una no exacta, calcular Carbono-14 y terminar con el laboratorio visual. Así se evidencia teoría, cálculo simbólico, validación, gráficas, biblioteca y aprendizaje aplicado.</p>
+  <div class="teacher-speech"><strong>Secuencia sugerida:</strong> inicio → calculadora → exactas → no exactas → Carbono-14 → gráficas → biblioteca → juego.</div>
+</section>
+{% endblock %}

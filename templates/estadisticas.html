@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Estadísticas | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-bar-chart-line me-2"></i>Seguimiento académico</span>
+    <h1>Estadísticas de aprendizaje</h1>
+    <p>Esta sección justifica el uso de pandas como herramienta de organización de datos. Permite observar actividades por tema, progreso, puntaje y módulos más usados.</p>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Uso de pandas</h4><p class="mb-0">pandas ayuda a convertir el historial del usuario en tablas y resúmenes útiles.</p></div>
+</section>
+
+<div class="row g-4 mb-4">
+  {% for item in cards %}
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><div class="big-number">{{ item.valor }}</div><strong>{{ item.titulo }}</strong><p class="text-muted mb-0">{{ item.descripcion }}</p></div></div>
+  {% endfor %}
+</div>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Resumen por tema</h2>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped">
+      <thead><tr><th>Tema</th><th>Actividades</th><th>Interpretación</th></tr></thead>
+      <tbody>
+        {% for row in tabla %}
+        <tr><td><strong>{{ row.tema }}</strong></td><td>{{ row.cantidad }}</td><td>{{ row.texto }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

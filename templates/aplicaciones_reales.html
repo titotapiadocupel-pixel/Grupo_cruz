@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Aplicaciones reales | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-globe-americas me-2"></i>Modelos aplicados</span>
+    <h1>Aplicaciones reales de las ecuaciones diferenciales</h1>
+    <p>Las ecuaciones diferenciales sirven para describir fenómenos donde algo cambia: presión con la altura, temperatura con el tiempo, cantidad de Carbono-14, población, concentración o carga eléctrica. Esta sección ayuda a explicar por qué los modelos del proyecto no son fórmulas sueltas, sino herramientas para estudiar situaciones reales.</p>
+    <a class="btn btn-warning btn-lg" href="/modelos-visuales"><i class="bi bi-eye me-2"></i>Ver modelos visuales</a>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4>Una idea que conecta todo</h4><p>Si una cantidad cambia de forma proporcional a su estado actual, aparece un comportamiento exponencial.</p><div class="formula bg-white text-dark">\[\frac{dy}{dt}=ky\]</div></div>
+</section>
+
+<div class="row g-4">
+  {% set apps = [
+    ('Carbono-14','Datación de restos orgánicos','dN/dt=-kN','Permite estimar edad a partir del porcentaje restante de C-14.','/carbono14','bi-radioactive'),
+    ('Presión atmosférica','Altura y barometría','dP/dh=-cP','Explica por qué la presión disminuye al subir una montaña o viajar a mayor altitud.','/aplicaciones-reales#presion','bi-cloud'),
+    ('Enfriamiento de café','Ley de Newton','dT/dt=-k(T-T_a)','Muestra cómo un objeto caliente se acerca gradualmente a la temperatura ambiente.','/laboratorio-fenomenos','bi-cup-hot'),
+    ('Crecimiento poblacional','Poblaciones o bacterias','dP/dt=kP','Sirve para estudiar crecimiento cuando la tasa depende del tamaño actual.','/graficas','bi-graph-up'),
+    ('Mezclas','Tanques y concentración','dA/dt=entrada-salida','Permite modelar la cantidad de sal, medicamento o sustancia en un sistema.','/taller','bi-droplet'),
+    ('Circuito RC','Carga y descarga eléctrica','dq/dt=-(1/RC)q','Representa cómo se descarga un capacitor en función del tiempo.','/taller','bi-lightning')
+  ] %}
+  {% for title,sub,formula,desc,link,icon in apps %}
+  <div class="col-md-6 col-xl-4">
+    <div class="feature-deep-card h-100 reveal-card">
+      <div class="feature-icon"><i class="bi {{ icon }}"></i></div>
+      <h4>{{ title }}</h4>
+      <p class="text-muted mb-1">{{ sub }}</p>
+      <div class="mini-formula bg-light">\[{{ formula }}\]</div>
+      <p>{{ desc }}</p>
+      <a class="btn btn-outline-primary" href="{{ link }}">Explorar</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<section class="panel-card mt-5 reveal-card" id="presion">
+  <span class="theory-kicker">Ejemplo inspirado en la fórmula barométrica</span>
+  <h2 class="fw-bold">Presión atmosférica y altura</h2>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-6">
+      <p>La presión atmosférica disminuye cuando aumenta la altura. Una forma simplificada del modelo se escribe como una ecuación diferencial proporcional:</p>
+      <div class="formula">\[\frac{dP}{dh}=-cP\]</div>
+      <p>La solución tiene forma exponencial:</p>
+      <div class="formula">\[P(h)=P_0e^{-ch}\]</div>
+      <p>Este modelo se parece al Carbono-14 porque en ambos casos una cantidad disminuye de forma proporcional a la cantidad existente.</p>
+    </div>
+    <div class="col-lg-6"><img class="img-fluid rounded-4 shadow" src="{{ url_for('static', filename='img/visual_lab/presion_altura.png') }}" alt="Presión con altura"></div>
+  </div>
+</section>
+{% endblock %}

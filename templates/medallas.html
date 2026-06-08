@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Medallas | ChronoCarbon{% endblock %}
+{% block content %}
+<div class="section-head"><h1>Medallas y logros</h1><p>Gamificación académica: cada logro representa una habilidad matemática trabajada.</p></div>
+<div class="row g-4">
+{% for m in medallas %}<div class="col-md-4"><div class="panel-card h-100 medal-card {% if m.ganada %}earned{% else %}locked{% endif %}"><div class="medal-icon"><i class="bi {{m.icono}}"></i></div><h4>{{m.nombre}}</h4><p>{{m.descripcion}}</p><small><strong>Condición:</strong> {{m.condicion}}</small><div class="mt-3">{% if m.ganada %}<span class="badge text-bg-success">Ganada</span>{% else %}<span class="badge text-bg-secondary">Pendiente</span>{% endif %}</div></div></div>{% endfor %}
+</div>
+<section class="panel-card mt-4"><h2 class="fw-bold">Uso en la sustentación</h2><p>Las medallas no son solo decoración. Sirven para evidenciar progreso, motivación, retroalimentación y aplicación práctica de modelos diferenciales. En pocas palabras: matemáticas con recompensas, no con amenazas existenciales.</p></section>
+{% endblock %}

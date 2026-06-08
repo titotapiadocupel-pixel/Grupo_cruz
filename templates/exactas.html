@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Exactas | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker">Método de ecuaciones diferenciales exactas</span>
+    <h1>Ecuaciones exactas</h1>
+    <p>Este apartado permite analizar una ecuación de la forma <strong>M(x,y)dx + N(x,y)dy = 0</strong>. El objetivo no es solamente decir si es exacta o no, sino mostrar por qué se toma esa decisión, cómo se construye la función potencial y cómo se verifica el resultado.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="#analizador" class="btn btn-warning btn-lg"><i class="bi bi-search me-2"></i>Analizar ecuación</a>
+      <a href="#guia" class="btn btn-outline-light btn-lg"><i class="bi bi-book me-2"></i>Ver guía rápida</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Criterio principal</h4>
+    <p class="mb-2">Una ecuación es exacta cuando las derivadas parciales coinciden y existe una función potencial \(F(x,y)\) tal que \(F_x=M\) y \(F_y=N\).</p>
+    <div class="formula bg-white text-dark">\[\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}\]</div>
+  </div>
+</section>
+
+<div class="row g-4" id="analizador">
+  <div class="col-xl-4 col-lg-5">
+    <div class="panel-card sticky-lg-top reveal-card" style="top:90px">
+      <span class="badge bg-primary-subtle text-primary mb-2">Entrada del modelo</span>
+      <h2 class="fw-bold">Analizador de exactas</h2>
+      <p class="text-muted">Escribe las funciones que acompañan a <code>dx</code> y <code>dy</code>. El sistema calculará derivadas parciales, verificará exactitud e intentará construir la función potencial.</p>
+
+      <div class="modern-notice mb-3">
+        <i class="bi bi-pencil-square"></i>
+        <div>
+          <strong>Forma correcta de escribir:</strong>
+          <p class="mb-0"><code>2*x*y+3</code>, <code>x**2+4*y</code>, <code>exp(x)</code>, <code>sin(x)</code>. Usa <code>*</code> para multiplicar y <code>**</code> para potencias.</p>
+        </div>
+      </div>
+
+      <form method="POST">
+        <label class="form-label">M(x,y), función que acompaña a dx</label>
+        <input id="campoMExacta" class="form-control form-control-lg mb-3" name="M" value="{{ request.form.get('M','2*x*y + 3') }}" required>
+        <label class="form-label">N(x,y), función que acompaña a dy</label>
+        <input id="campoNExacta" class="form-control form-control-lg mb-3" name="N" value="{{ request.form.get('N','x**2 + 4*y') }}" required>
+        <button class="btn btn-primary btn-lg w-100"><i class="bi bi-cpu me-2"></i>Analizar con SymPy</button>
+      </form>
+
+      <div class="mt-4">
+        <h5 class="fw-bold">Ejemplos rápidos</h5>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setExacta('2*x*y + 3','x**2 + 4*y')"><strong>Ejemplo 1:</strong> exacta básica</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setExacta('x + y','x')"><strong>Ejemplo 2:</strong> revisar si cumple</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setExacta('3*x**2 + y','x + 2*y')"><strong>Ejemplo 3:</strong> análisis comparativo</button>
+        </div>
+      </div>
+
+      <div class="math-side-note mt-4">
+        <strong><i class="bi bi-info-circle me-2"></i>Consejo para sustentar:</strong><br>
+        <small>No basta decir “es exacta”. Explica que comparaste \(M_y\) con \(N_x\), encontraste una función potencial y verificaste que sus derivadas coinciden con el modelo.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8 col-lg-7">
+    {% if resultado %}
+    <div class="panel-card result-animate reveal-card mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="badge {% if resultado.es_exacta %}bg-success{% else %}bg-danger{% endif %} mb-2">{% if resultado.es_exacta %}Ecuación exacta{% else %}No cumple exactitud{% endif %}</span>
+          <h3 class="fw-bold mb-0">Resultado del análisis</h3>
+        </div>
+        <button class="btn btn-outline-dark" onclick="copyTextFrom('resultadoExacta')"><i class="bi bi-clipboard me-2"></i>Copiar resultado</button>
+      </div>
+
+      <div id="resultadoExacta" class="mt-3">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle use-table">
+            <tbody>
+              <tr><th>M(x,y)</th><td><code>{{ resultado.M }}</code></td></tr>
+              <tr><th>N(x,y)</th><td><code>{{ resultado.N }}</code></td></tr>
+              <tr><th>\(\partial M/\partial y\)</th><td><code>{{ resultado.dM_dy }}</code></td></tr>
+              <tr><th>\(\partial N/\partial x\)</th><td><code>{{ resultado.dN_dx }}</code></td></tr>
+              <tr><th>Diagnóstico</th><td>{% if resultado.es_exacta %}<span class="badge bg-success">Sí es exacta</span>{% else %}<span class="badge bg-danger">No es exacta</span>{% endif %}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        {% if resultado.solucion %}
+        <div class="modern-notice mb-3">
+          <i class="bi bi-check2-circle"></i>
+          <div>
+            <strong>Se encontró una función potencial.</strong>
+            <p class="mb-0">La solución se expresa de forma implícita, es decir, como una relación entre \(x\) y \(y\) igualada a una constante.</p>
+          </div>
+        </div>
+        <div class="formula">\[ {{ resultado.solucion }} = C \]</div>
+        {% else %}
+        <div class="modern-notice warning mb-3">
+          <i class="bi bi-exclamation-triangle"></i>
+          <div>
+            <strong>La condición de exactitud no se cumplió.</strong>
+            <p class="mb-0">En ese caso conviene pasar al módulo de ecuaciones no exactas para estudiar si existe un factor integrante u otro método de solución.</p>
+          </div>
+        </div>
+        {% endif %}
+
+        <p class="mb-3">{{ resultado.justificacion }}</p>
+        {% if resultado.pasos %}
+        <h5 class="fw-bold">Paso a paso generado por el sistema</h5>
+        <ol class="steps-list">
+          {% for p in resultado.pasos %}<li>{{ p }}</li>{% endfor %}
+        </ol>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div class="panel-card reveal-card mb-4">
+      <span class="theory-kicker">Antes de calcular</span>
+      <h3 class="fw-bold">¿Qué obtendrás aquí?</h3>
+      <div class="row g-3 mt-2">
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Derivadas parciales</strong><br><small>El sistema calcula \(M_y\) y \(N_x\) para decidir si el modelo es exacto.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Diagnóstico claro</strong><br><small>Verás si la ecuación cumple o no la condición principal.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Función potencial</strong><br><small>Si la ecuación es exacta, se intentará encontrar \(F(x,y)\).</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Justificación didáctica</strong><br><small>Se mostrará una explicación útil para estudiar o exponer el procedimiento.</small></div></div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-3 mb-4" id="guia">
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-1-circle"></i></div><h4>Paso 1: identificar M y N</h4><p>Primero se separa correctamente la ecuación en las funciones que acompañan a <code>dx</code> y a <code>dy</code>. Ese paso es clave porque un error allí cambia todo el análisis.</p></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-2-circle"></i></div><h4>Paso 2: derivadas parciales</h4><p>Después se calcula \(M_y\) y \(N_x\). La comparación entre esas derivadas es la prueba matemática que decide si la ecuación es exacta.</p><div class="mini-formula bg-light">\[M_y=N_x\]</div></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-3-circle"></i></div><h4>Paso 3: integrar M respecto a x</h4><p>Si la ecuación es exacta, se integra \(M\) con respecto a \(x\). Eso da una parte de la función potencial, a la que todavía puede faltarle una función de \(y\).</p></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-4-circle"></i></div><h4>Paso 4: completar y verificar</h4><p>Finalmente se compara con \(N\), se encuentra la parte faltante y se verifica que la solución obtenida realmente cumple \(F_x=M\) y \(F_y=N\).</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card mt-4 reveal-card">
+  <span class="theory-kicker">Aprendizaje clave</span>
+  <h2 class="fw-bold">Lo que debe quedar claro al estudiante</h2>
+  <div class="row g-4 mt-2">
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué significa “exacta”?</h4><p>Significa que existe una función potencial \(F(x,y)\) que resume la ecuación. Por eso la solución suele escribirse como \(F(x,y)=C\).</p><div class="glossary-warning">Error común: creer que siempre hay que despejar \(y\). En exactas no es obligatorio.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Para qué sirve este método?</h4><p>Sirve para resolver un tipo específico de ecuaciones diferenciales de primer orden y, además, para comprender la idea de función potencial y solución implícita.</p><div class="glossary-warning">Para exponer: menciona que el método no aplica a cualquier ecuación, solo a las que cumplen la condición.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué aporta el proyecto?</h4><p>No solo da la respuesta: también muestra el criterio matemático, el procedimiento y una forma de verificarlo con SymPy.</p><div class="glossary-warning">Eso hace que el estudiante pueda justificar mejor lo que está mostrando.</div></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function setExacta(m,n){
+  document.getElementById('campoMExacta').value=m;
+  document.getElementById('campoNExacta').value=n;
+  showToast('Ejemplo cargado. Ahora puedes analizarlo con SymPy.','success');
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>showToast('Módulo de exactas listo: analiza, verifica y aprende el procedimiento.','info'),500));
+</script>
+{% endblock %}

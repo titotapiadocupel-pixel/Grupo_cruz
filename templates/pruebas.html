@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Pruebas del sistema | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-clipboard-check me-2"></i>Validación funcional</span>
+    <h1>Pruebas del sistema</h1>
+    <p>Esta página muestra casos de prueba para demostrar que los módulos principales funcionan con entradas conocidas. Sirve para revisar el proyecto antes de presentarlo y para explicar al docente cómo se validó el comportamiento del sistema.</p>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Objetivo</h4><p class="mb-0">Comparar entradas conocidas con resultados esperados y confirmar que el sistema responde correctamente.</p></div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Matriz de pruebas recomendada</h2>
+  <div class="table-responsive mt-3">
+    <table class="table table-hover align-middle use-table">
+      <thead><tr><th>Módulo</th><th>Entrada</th><th>Resultado esperado</th><th>Qué valida</th><th>Estado</th></tr></thead>
+      <tbody>
+        {% for p in pruebas %}
+        <tr>
+          <td><strong>{{ p.modulo }}</strong></td>
+          <td><code>{{ p.entrada }}</code></td>
+          <td>{{ p.esperado }}</td>
+          <td>{{ p.valida }}</td>
+          <td><span class="badge bg-success">Listo para probar</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="row g-4">
+  <div class="col-lg-6"><div class="feature-deep-card h-100"><h4>Cómo usar estas pruebas</h4><p>Entra a cada módulo, copia la entrada sugerida y verifica que el resultado coincida con lo esperado. Si algo no coincide, revisa la sintaxis de la expresión y el método usado.</p></div></div>
+  <div class="col-lg-6"><div class="feature-deep-card h-100"><h4>Por qué esto es importante</h4><p>Un proyecto académico no solo debe verse bien; también debe demostrar que sus funciones principales fueron revisadas con ejemplos controlados.</p></div></div>
+</section>
+{% endblock %}

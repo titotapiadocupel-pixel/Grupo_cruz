@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Métodos soportados | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-list-check me-2"></i>Alcance matemático</span>
+    <h1>Métodos que soporta ChronoCarbon</h1>
+    <p>Esta sección organiza los métodos matemáticos y computacionales que usa ChronoCarbon. Permite ver qué parte resuelve cada módulo, qué biblioteca interviene y cómo se conecta con la práctica del estudiante.</p>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Mapa técnico</h4><p class="mb-0">Cada método tiene una función clara dentro del aprendizaje: calcular, verificar, graficar o interpretar.</p></div>
+</section>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Tabla de métodos disponibles</h2>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped use-table">
+      <thead><tr><th>Método</th><th>Estado</th><th>Biblioteca principal</th><th>Observación</th></tr></thead>
+      <tbody>
+        {% for m in metodos %}
+        <tr>
+          <td><strong>{{ m.nombre }}</strong></td>
+          <td><span class="badge {{ m.badge }}">{{ m.estado }}</span></td>
+          <td>{{ m.lib }}</td>
+          <td>{{ m.obs }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

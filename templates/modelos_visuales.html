@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Modelos visuales | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-stars me-2"></i>ChronoCarbon Visual Lab</span>
+    <h1>Modelos diferenciales visuales</h1>
+    <p>Este laboratorio convierte las ecuaciones diferenciales en objetos visibles: curvas, superficies, campos de direcciones, distribuciones de temperatura y sistemas dinámicos. La idea es que el estudiante vea el comportamiento del modelo antes de quedarse solo con la fórmula.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/laboratorio-fenomenos"><i class="bi bi-flask me-2"></i>Laboratorio de fenómenos</a>
+      <a class="btn btn-outline-light btn-lg" href="/superficies-3d"><i class="bi bi-box me-2"></i>Superficies 3D</a>
+      <a class="btn btn-outline-light btn-lg" href="/campos-vectoriales"><i class="bi bi-arrow-up-right-circle me-2"></i>Campos</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Idea de aprendizaje</h4>
+    <p class="mb-0">Una ecuación diferencial describe cambio. La visualización ayuda a responder: ¿crece?, ¿decae?, ¿se estabiliza?, ¿oscila?, ¿forma una superficie?</p>
+  </div>
+</section>
+
+<div class="row g-4 mb-4">
+  {% set cards = [
+    ('Superficies 3D','Ver funciones de dos variables y entender cómo una solución puede representarse como superficie.','superficie_3d.png','/superficies-3d','bi-box'),
+    ('Campos de direcciones','Observar pendientes locales de una EDO antes de resolverla completamente.','campo_direcciones.png','/campos-vectoriales','bi-arrow-up-right'),
+    ('Curvas de nivel','Visualizar soluciones implícitas F(x,y)=C en ecuaciones exactas.','curvas_nivel_exactas.png','/exactas','bi-bezier'),
+    ('Presión atmosférica','Aplicar decaimiento exponencial a la variación de presión con la altura.','presion_altura.png','/aplicaciones-reales','bi-cloud'),
+    ('Enfriamiento','Usar la ley de Newton para representar cómo una temperatura se acerca al ambiente.','enfriamiento_cafe.png','/laboratorio-fenomenos','bi-cup-hot'),
+    ('Sistemas dinámicos','Explorar atractores como el de Rössler para mostrar una versión más avanzada del proyecto.','rossler.png','/sistemas-dinamicos','bi-infinity')
+  ] %}
+  {% for title,desc,img,link,icon in cards %}
+  <div class="col-md-6 col-xl-4">
+    <a class="visual-card-link" href="{{ link }}">
+      <div class="visual-card reveal-card h-100">
+        <img src="{{ url_for('static', filename='img/visual_lab/' ~ img) }}" alt="{{ title }}">
+        <div class="visual-card-body">
+          <div class="feature-icon"><i class="bi {{ icon }}"></i></div>
+          <h4>{{ title }}</h4>
+          <p>{{ desc }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<section class="panel-card reveal-card">
+  <span class="theory-kicker">Cómo se usa esta sección</span>
+  <h2 class="fw-bold">Del fenómeno a la ecuación</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Contexto</strong><p>Se parte de un fenómeno: temperatura, presión, población, carbono o movimiento.</p></div>
+    <div><span>2</span><strong>Variables</strong><p>Se identifican cantidades: tiempo, altura, presión, temperatura o concentración.</p></div>
+    <div><span>3</span><strong>Ecuación</strong><p>Se formula una relación de cambio mediante una ecuación diferencial.</p></div>
+    <div><span>4</span><strong>Solución</strong><p>Se resuelve simbólicamente o se aproxima con métodos numéricos.</p></div>
+    <div><span>5</span><strong>Gráfica</strong><p>Se interpreta visualmente el comportamiento del modelo.</p></div>
+    <div><span>6</span><strong>Sustentación</strong><p>Se explica qué significa el resultado y para qué sirve.</p></div>
+  </div>
+</section>
+{% endblock %}

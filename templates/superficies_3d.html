@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Superficies 3D | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero"><div><span class="theory-kicker">Visualización matemática</span><h1>Superficies 3D</h1><p>Las superficies ayudan a interpretar funciones de dos variables, potenciales de ecuaciones exactas y distribuciones espaciales. En esta sección se muestran varias superficies para que el estudiante vea que una fórmula también puede tener forma, relieve, máximos, mínimos y zonas de cambio.</p></div><div class="hero-learning-panel"><div class="mini-orbit"></div><h4>Idea</h4><p>Una función \(z=f(x,y)\) se puede interpretar como una superficie. En exactas, \(F(x,y)=C\) aparece como familia de curvas sobre esa superficie.</p></div></section>
+<div class="row g-4">
+  {% for titulo,img,desc,formula in [
+    ('Superficie base','superficie_3d.png','Representa una función de dos variables con zonas de crecimiento y disminución.','z=f(x,y)'),
+    ('Superficie tipo silla','superficie_silla.png','Muestra cómo una función puede crecer en una dirección y disminuir en otra.','z=x^2-y^2'),
+    ('Función potencial exacta','superficie_potencial_exacta.png','Relaciona ecuaciones exactas con superficies y curvas de nivel.','F(x,y)=x^2y+3x+2y^2'),
+    ('Distribución de calor','superficie_calor_3d.png','Permite visualizar temperatura distribuida sobre una región del plano.','u(x,y)=e^{-(x^2+y^2)}')
+  ] %}
+  <div class="col-lg-6"><div class="visual-lab-card h-100 reveal-card"><img src="{{ url_for('static', filename='img/visual_lab/' ~ img) }}" alt="{{titulo}}"><div class="p-4"><h3 class="fw-bold">{{titulo}}</h3><p>{{desc}}</p><div class="mini-formula bg-light">\[{{formula}}\]</div></div></div></div>
+  {% endfor %}
+</div>
+<section class="panel-card mt-4 reveal-card"><h2 class="fw-bold">Relación con ecuaciones exactas</h2><p>Cuando una ecuación exacta produce una función potencial \(F(x,y)\), esa función puede pensarse como una superficie. Las soluciones \(F(x,y)=C\) son curvas de nivel de esa superficie. Por eso una solución implícita no es un simple resultado escrito: también puede verse geométricamente.</p><div class="row g-4 align-items-center"><div class="col-lg-6"><div class="formula">\[F(x,y)=C\]</div><p>Este enfoque ayuda a explicar por qué muchas ecuaciones exactas se presentan como relación implícita y no necesariamente como \(y=...\).</p></div><div class="col-lg-6"><img class="img-fluid rounded-4 shadow" src="{{ url_for('static', filename='img/visual_lab/curvas_gradiente.png') }}"></div></div></section>
+{% endblock %}

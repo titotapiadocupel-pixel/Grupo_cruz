@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}SymPy en ChronoCarbon | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-cpu me-2"></i>Motor matemático del proyecto</span>
+    <h1>¿Cómo funciona SymPy dentro de ChronoCarbon?</h1>
+    <p>SymPy es la biblioteca que permite que ChronoCarbon trabaje con matemáticas de manera simbólica. Eso significa que no se limita a dar números aproximados: puede manipular expresiones, derivar, integrar, simplificar, resolver ecuaciones y presentar fórmulas con buena notación. Gracias a eso, el proyecto no solo calcula, también explica.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/calculadora"><i class="bi bi-calculator me-2"></i>Abrir calculadora</a>
+      <a class="btn btn-outline-light btn-lg" href="/solver"><i class="bi bi-lightning-charge me-2"></i>Ir al solver</a>
+      <a class="btn btn-outline-light btn-lg" href="/antes-sympy"><i class="bi bi-pencil-square me-2"></i>Cómo escribir bien</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Lo que hace SymPy aquí</h4>
+    <p class="mb-2">Recibe lo que escribe el estudiante, lo transforma a lenguaje matemático interno y devuelve un resultado que el sistema puede interpretar y mostrar de forma clara.</p>
+    <div class="formula bg-white text-dark">\[\text{Entrada del usuario} \rightarrow \text{SymPy} \rightarrow \text{Resultado} \rightarrow \text{Explicación}\]</div>
+  </div>
+</section>
+
+<div class="row g-4 mb-4 reveal-card">
+  <div class="col-lg-3"><div class="didactic-card"><div class="big-icon"><i class="bi bi-braces"></i></div><h4>Trabaja con símbolos</h4><p>Puede conservar expresiones exactas como \(\sqrt{8}\), \(x^2\) o \(e^{-kt}\), sin convertir todo de inmediato en decimales.</p></div></div>
+  <div class="col-lg-3"><div class="didactic-card"><div class="big-icon"><i class="bi bi-calculator"></i></div><h4>Resuelve</h4><p>Ayuda a resolver derivadas, integrales, ecuaciones algebraicas y algunas ecuaciones diferenciales con <code>dsolve()</code>.</p></div></div>
+  <div class="col-lg-3"><div class="didactic-card"><div class="big-icon"><i class="bi bi-shield-check"></i></div><h4>Verifica</h4><p>Permite comprobar si una función potencial realmente cumple \(F_x=M\) y \(F_y=N\), o si una expresión es equivalente a otra.</p></div></div>
+  <div class="col-lg-3"><div class="didactic-card"><div class="big-icon"><i class="bi bi-type"></i></div><h4>Presenta en LaTeX</h4><p>Convierte el resultado a una forma matemática más legible para que el estudiante vea fórmulas limpias y ordenadas.</p></div></div>
+</div>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">¿Por qué se usó SymPy en este proyecto?</h2>
+  <p>Se usó porque era necesario que el proyecto pudiera hacer algo más que operaciones básicas. Para trabajar con ecuaciones diferenciales, funciones potenciales, derivadas parciales, integrales y modelos como Carbono-14, se necesitaba una herramienta capaz de tratar las expresiones como objetos matemáticos. SymPy cumple ese papel y, además, se integra bien con Python y Flask.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Ventaja académica</strong><br><small>Ayuda a comprobar resultados y reduce errores de cálculo mecánico.</small></div></div>
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Ventaja técnica</strong><br><small>Se integra fácilmente con formularios, vistas web y generación de LaTeX.</small></div></div>
+    <div class="col-md-4"><div class="mini-info h-100"><strong>Ventaja didáctica</strong><br><small>Permite mostrar el paso matemático junto con una explicación comprensible.</small></div></div>
+  </div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Así trabaja SymPy dentro del sistema</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>El estudiante escribe</strong><p>Por ejemplo: <code>2*x*y+3</code>, <code>x**2</code> o una ecuación diferencial.</p></div>
+    <div><span>2</span><strong>Se corrige la entrada</strong><p>El sistema intenta ayudar si detecta errores típicos como <code>x^2</code>, <code>2xy</code> o <code>sen(x)</code>.</p></div>
+    <div><span>3</span><strong>Se interpreta el texto</strong><p>La expresión se convierte a un objeto simbólico para que SymPy pueda operarla.</p></div>
+    <div><span>4</span><strong>Se ejecuta el cálculo</strong><p>Dependiendo del módulo, el sistema deriva, integra, simplifica, resuelve o verifica.</p></div>
+    <div><span>5</span><strong>Se genera LaTeX</strong><p>El resultado se prepara con notación matemática para que sea más claro.</p></div>
+    <div><span>6</span><strong>Se explica el resultado</strong><p>La plataforma devuelve no solo la respuesta, sino también una interpretación útil para aprender.</p></div>
+  </div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Funciones de SymPy usadas en ChronoCarbon</h2>
+  <div class="table-responsive">
+    <table class="table table-striped use-table">
+      <thead><tr><th>Función</th><th>Qué hace</th><th>Dónde se usa</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sympy-function">symbols()</span></td><td>Crea variables simbólicas.</td><td>Todos los módulos.</td><td><code>x, y = sp.symbols('x y')</code></td></tr>
+        <tr><td><span class="sympy-function">parse_expr()</span></td><td>Convierte texto del usuario en expresión simbólica.</td><td>Calculadora, solver, verificador.</td><td><code>parse_expr('2*x*y+3')</code></td></tr>
+        <tr><td><span class="sympy-function">diff()</span></td><td>Calcula derivadas ordinarias y parciales.</td><td>Exactas, no exactas, derivadas.</td><td><code>sp.diff(M, y)</code></td></tr>
+        <tr><td><span class="sympy-function">integrate()</span></td><td>Calcula integrales indefinidas y definidas.</td><td>Integrales, exactas, factores integrantes.</td><td><code>sp.integrate(M, x)</code></td></tr>
+        <tr><td><span class="sympy-function">simplify()</span></td><td>Reduce expresiones y compara equivalencias.</td><td>Verificación de exactitud y comprobaciones.</td><td><code>sp.simplify(My-Nx)==0</code></td></tr>
+        <tr><td><span class="sympy-function">solve()</span></td><td>Resuelve ecuaciones algebraicas.</td><td>Calculadora, taller, verificador.</td><td><code>sp.solve(eq, x)</code></td></tr>
+        <tr><td><span class="sympy-function">dsolve()</span></td><td>Intenta resolver ecuaciones diferenciales.</td><td>Solver diferencial.</td><td><code>sp.dsolve(eq)</code></td></tr>
+        <tr><td><span class="sympy-function">latex()</span></td><td>Convierte resultados a LaTeX.</td><td>Todas las respuestas matemáticas.</td><td><code>sp.latex(resultado)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Uso concreto por tema</h2>
+  <div class="row g-4">
+    <div class="col-lg-4"><div class="feature-deep-card h-100"><h4>En exactas</h4><p>SymPy calcula \(M_y\) y \(N_x\), verifica la exactitud y ayuda a integrar para hallar la función potencial.</p><div class="mini-formula bg-light">\[M_y=N_x\Rightarrow F(x,y)=C\]</div></div></div>
+    <div class="col-lg-4"><div class="feature-deep-card h-100"><h4>En no exactas</h4><p>Compara derivadas parciales y prueba factores integrantes simples. Si logra transformar la ecuación, continúa el proceso.</p><div class="mini-formula bg-light">\[\mu(x)\;\text{o}\;\mu(y)\]</div></div></div>
+    <div class="col-lg-4"><div class="feature-deep-card h-100"><h4>En Carbono-14</h4><p>Ayuda a manipular exponenciales y logaritmos para despejar la edad o el porcentaje restante de la muestra.</p><div class="mini-formula bg-light">\[t=\frac{-\ln(p)}{k}\]</div></div></div>
+  </div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Otras bibliotecas que complementan a SymPy</h2>
+  <p>SymPy es la base del cálculo simbólico, pero el proyecto también se fortalece con otras bibliotecas científicas de Python. Por eso conviene tenerlas instaladas y listas para futuras ampliaciones.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>NumPy</strong><br><small>Sirve para crear arreglos y evaluar funciones en muchos puntos de forma rápida.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>SciPy</strong><br><small>Es útil para métodos numéricos cuando una ecuación no se puede resolver fácilmente de forma simbólica.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>pandas</strong><br><small>Ayuda a organizar tablas de resultados, progreso, reportes e historial académico.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>Matplotlib</strong><br><small>Permite graficar modelos como crecimiento, decaimiento, mezcla o enfriamiento.</small></div></div>
+  </div>
+  <div class="code-card mt-4"><pre><code>py -m pip install sympy matplotlib numpy scipy pandas</code></pre></div>
+</section>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Uso correcto dentro del proyecto</h2>
+  <p>SymPy se utiliza como apoyo matemático para transformar expresiones escritas por el usuario en objetos simbólicos, aplicar operaciones y devolver resultados verificables. Su valor principal dentro de ChronoCarbon es que permite enseñar el procedimiento con derivadas, integrales, simplificación, LaTeX y comprobaciones.</p>
+  <div class="alert alert-info mb-0"><strong>En una frase:</strong> SymPy realiza el cálculo simbólico y Flask presenta esa experiencia de forma web, ordenada y entendible.</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>showToast('Se cargó la explicación del motor SymPy y sus bibliotecas de apoyo.','success'),600));</script>
+{% endblock %}

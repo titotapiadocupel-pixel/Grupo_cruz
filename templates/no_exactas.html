@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block title %}No exactas | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker">Método de primer orden</span>
+    <h1>Ecuaciones no exactas</h1>
+    <p>Este módulo está pensado para que el estudiante no solo detecte que una ecuación es no exacta, sino que entienda qué significa eso y cómo intentar corregirla. El sistema compara derivadas parciales, busca un factor integrante sencillo y, si lo encuentra, transforma la ecuación para seguir el proceso paso a paso.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="#analizador" class="btn btn-warning btn-lg"><i class="bi bi-magic me-2"></i>Analizar ecuación</a>
+      <a href="#aprendizaje" class="btn btn-outline-light btn-lg"><i class="bi bi-book me-2"></i>Ver explicación</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Idea importante</h4>
+    <p class="mb-2">Que una ecuación sea no exacta no significa que el ejercicio esté perdido. Muchas veces significa que hay que transformarlo antes de resolverlo.</p>
+    <div class="formula bg-white text-dark">\[(M_y\neq N_x)\;\Longrightarrow\;\text{buscar}\;\mu(x)\;\text{o}\;\mu(y)\]</div>
+  </div>
+</section>
+
+<div class="row g-4" id="analizador">
+  <div class="col-xl-4 col-lg-5">
+    <div class="panel-card sticky-lg-top reveal-card" style="top:90px">
+      <span class="badge bg-danger-subtle text-danger mb-2">Entrada del modelo</span>
+      <h2 class="fw-bold">Analizador de no exactas</h2>
+      <p class="text-muted">Escribe las funciones <strong>M(x,y)</strong> y <strong>N(x,y)</strong> usando sintaxis de Python/SymPy. Más abajo verás el análisis, el diagnóstico, el factor integrante y la interpretación del resultado.</p>
+
+      <div class="modern-notice mb-3">
+        <i class="bi bi-pencil-square"></i>
+        <div>
+          <strong>Cómo escribir bien:</strong>
+          <p class="mb-0"><code>2*x*y</code> para multiplicar, <code>x**2</code> para potencias, <code>exp(x)</code> para exponenciales y <code>sin(x)</code> para seno.</p>
+        </div>
+      </div>
+
+      <form method="POST">
+        <label class="form-label">M(x,y), función que acompaña a dx</label>
+        <input id="campoM" class="form-control form-control-lg mb-3" name="M" value="{{ request.form.get('M','y') }}" required>
+        <label class="form-label">N(x,y), función que acompaña a dy</label>
+        <input id="campoN" class="form-control form-control-lg mb-3" name="N" value="{{ request.form.get('N','2*x') }}" required>
+        <button class="btn btn-danger btn-lg w-100"><i class="bi bi-cpu me-2"></i>Analizar y buscar factor</button>
+      </form>
+
+      <div class="mt-4">
+        <h5 class="fw-bold">Ejemplos para cargar</h5>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setEjemplo('y','2*x')"><strong>Ejemplo 1:</strong> M = y, N = 2x</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setEjemplo('x+y','x')"><strong>Ejemplo 2:</strong> M = x + y, N = x</button>
+          <button type="button" class="btn btn-outline-dark text-start" onclick="setEjemplo('y + x*y','2*x')"><strong>Ejemplo 3:</strong> M = y + x·y, N = 2x</button>
+        </div>
+      </div>
+
+      <div class="math-side-note mt-4">
+        <strong><i class="bi bi-info-circle me-2"></i>Consejo útil:</strong><br>
+        <small>Antes de pensar en el factor integrante, revisa primero si escribiste bien la ecuación. Muchos errores no son del método, sino de sintaxis o de identificación de M y N.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8 col-lg-7">
+    {% if resultado %}
+    <div class="panel-card result-animate reveal-card mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="badge {% if resultado.es_exacta %}bg-success{% else %}bg-danger{% endif %} mb-2">{% if resultado.es_exacta %}La ecuación ya era exacta{% else %}Se confirmó que no es exacta{% endif %}</span>
+          <h3 class="fw-bold mb-0">Resultado del análisis</h3>
+        </div>
+        <button class="btn btn-outline-dark" onclick="copyTextFrom('resultadoNoExacta')"><i class="bi bi-clipboard me-2"></i>Copiar explicación</button>
+      </div>
+      <div id="resultadoNoExacta" class="mt-3">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle use-table">
+            <tbody>
+              <tr><th>M(x,y)</th><td><code>{{ resultado.M }}</code></td></tr>
+              <tr><th>N(x,y)</th><td><code>{{ resultado.N }}</code></td></tr>
+              <tr><th>\(\partial M/\partial y\)</th><td><code>{{ resultado.dM_dy }}</code></td></tr>
+              <tr><th>\(\partial N/\partial x\)</th><td><code>{{ resultado.dN_dx }}</code></td></tr>
+              <tr><th>Diagnóstico</th><td>{% if resultado.es_exacta %}<span class="badge bg-success">Las derivadas coinciden</span>{% else %}<span class="badge bg-danger">Las derivadas no coinciden</span>{% endif %}</td></tr>
+              {% if resultado.factor %}<tr><th>Factor integrante encontrado</th><td><span class="sympy-function">\(\mu({{ resultado.variable }})={{ resultado.factor }}\)</span></td></tr>{% endif %}
+              {% if resultado.nuevo_M %}<tr><th>Nuevo M</th><td><code>{{ resultado.nuevo_M }}</code></td></tr>{% endif %}
+              {% if resultado.nuevo_N %}<tr><th>Nuevo N</th><td><code>{{ resultado.nuevo_N }}</code></td></tr>{% endif %}
+            </tbody>
+          </table>
+        </div>
+
+        {% if resultado.solucion %}
+        <div class="modern-notice mb-3">
+          <i class="bi bi-check2-circle"></i>
+          <div>
+            <strong>La ecuación pudo continuarse después de la transformación.</strong>
+            <p class="mb-0">El sistema encontró un camino para convertir el modelo y expresar una solución válida.</p>
+          </div>
+        </div>
+        <div class="formula mb-3">\[ {{ resultado.solucion }} = C \]</div>
+        {% else %}
+        <div class="modern-notice warning mb-3">
+          <i class="bi bi-exclamation-triangle"></i>
+          <div><strong>No se encontró un factor simple de forma automática.</strong><p class="mb-0">Eso no significa que la ecuación no tenga solución. Puede requerir otro tipo de factor integrante, un cambio de variable o un tratamiento manual más especializado.</p></div>
+        </div>
+        {% endif %}
+
+        <p class="mb-0">{{ resultado.justificacion }}</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="panel-card reveal-card mb-4">
+      <span class="theory-kicker">Antes del resultado</span>
+      <h3 class="fw-bold">¿Qué verás cuando analices una ecuación?</h3>
+      <div class="row g-3 mt-2">
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Diagnóstico inmediato</strong><br><small>El sistema te dirá si la ecuación ya era exacta o si realmente es no exacta.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Derivadas parciales</strong><br><small>Se mostrarán \(M_y\) y \(N_x\) para justificar el diagnóstico.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Factor integrante</strong><br><small>Si existe un factor sencillo de \(x\) o de \(y\), aparecerá con su fórmula.</small></div></div>
+        <div class="col-md-6"><div class="mini-info h-100"><strong>Explicación del proceso</strong><br><small>Verás una interpretación clara para entender qué hizo el sistema y por qué.</small></div></div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-1-circle"></i></div><h4>Paso 1: comparar derivadas</h4><p>Primero se calculan \(M_y\) y \(N_x\). Si son iguales, la ecuación es exacta. Si no coinciden, el sistema confirma que la ecuación es no exacta.</p><div class="mini-formula bg-light">\[M_y \ne N_x\]</div></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-2-circle"></i></div><h4>Paso 2: probar \(\mu(x)\)</h4><p>Se revisa si \((M_y-N_x)/N\) depende solo de \(x\). Si eso ocurre, se puede construir un factor integrante que solo dependa de esa variable.</p><div class="mini-formula bg-light">\[\mu(x)=e^{\int f(x)dx}\]</div></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-3-circle"></i></div><h4>Paso 3: probar \(\mu(y)\)</h4><p>Si no funciona con \(x\), se analiza si \((N_x-M_y)/M\) depende solo de \(y\). Si cumple, el factor integrante se obtiene con una integral respecto a \(y\).</p><div class="mini-formula bg-light">\[\mu(y)=e^{\int g(y)dy}\]</div></div></div>
+      <div class="col-md-6"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-check2-circle"></i></div><h4>Paso 4: verificar otra vez</h4><p>Después de multiplicar toda la ecuación por el factor, se repite la prueba de exactitud. Esa segunda verificación es la que confirma si el modelo ya se puede resolver como exacto.</p><div class="mini-formula bg-light">\[(\mu M)_y=(\mu N)_x\]</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card mt-5 reveal-card" id="aprendizaje">
+  <span class="theory-kicker">Aprendizaje guiado</span>
+  <h2 class="fw-bold">Lo más importante que debe entender el estudiante</h2>
+  <div class="row g-4 mt-2">
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué significa “no exacta”?</h4><p>Significa que la ecuación no cumple directamente la condición \(M_y=N_x\). En otras palabras, todavía no existe una función potencial inmediata con la forma que esperamos en una ecuación exacta.</p><div class="glossary-warning">Error común: creer que “no exacta” es sinónimo de “sin solución”.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Para qué sirve el factor integrante?</h4><p>Sirve para transformar la ecuación. Al multiplicar toda la expresión por una función adecuada, el modelo puede cambiar lo suficiente para cumplir la condición de exactitud.</p><div class="glossary-warning">Error común: multiplicar solo M o solo N, cuando el factor debe afectar toda la ecuación.</div></div></div>
+    <div class="col-md-4"><div class="glossary-deep-card h-100"><h4>¿Qué enseña este módulo?</h4><p>Enseña a diagnosticar, transformar y verificar. No solo entrega una respuesta: ayuda a entender cuándo un método sirve y cuándo hay que buscar otro camino.</p><div class="glossary-warning">Para exponer: explica que el proyecto acompaña el razonamiento, no solo muestra el resultado final.</div></div></div>
+  </div>
+</div>
+
+<div class="panel-card mt-4 reveal-card">
+  <span class="theory-kicker">Consejos prácticos</span>
+  <h2 class="fw-bold">Recomendaciones para usar bien este apartado</h2>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6"><div class="mini-info h-100"><strong>1. Identifica bien M y N</strong><br><small>M acompaña a <code>dx</code> y N acompaña a <code>dy</code>. Si esa parte se toma mal, todo el análisis se altera.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>2. Escribe con sintaxis correcta</strong><br><small>Usa <code>*</code>, <code>**</code>, <code>exp()</code>, <code>sin()</code> y paréntesis cuando haga falta.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>3. Interpreta el resultado</strong><br><small>No te quedes con “sí” o “no”. Mira la comparación de derivadas y entiende qué pasó.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>4. Apóyate en la biblioteca</strong><br><small>Si el factor integrante no te queda claro, revisa las secciones de exactas, ED1L3 o los libros recomendados.</small></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function setEjemplo(m,n){
+  document.getElementById('campoM').value=m;
+  document.getElementById('campoN').value=n;
+  showToast('Ejemplo cargado. Puedes analizarlo cuando quieras.','success');
+}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>showToast('Módulo de no exactas cargado: analiza, transforma y verifica con SymPy.','info'),500);});
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Derivadas básicas | ChronoCarbon{% endblock %}
+{% block content %}
+<div class="section-head"><h1>Derivadas básicas</h1><p>Este módulo funciona como base para exactas, no exactas, C-14 y análisis con SymPy.</p></div>
+<div class="row g-4"><div class="col-lg-8"><div class="panel-card"><h3 class="fw-bold">Reglas principales</h3><div class="table-responsive"><table class="table table-striped"><thead><tr><th>Función</th><th>Derivada</th><th>Tip</th></tr></thead><tbody><tr><td>\(c\)</td><td>\(0\)</td><td>Una constante no cambia.</td></tr><tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>Baja el exponente y resta 1.</td></tr><tr><td>\(e^x\)</td><td>\(e^x\)</td><td>La exponencial natural se conserva.</td></tr><tr><td>\(\ln(x)\)</td><td>\(1/x\)</td><td>Solo para x positivo en reales.</td></tr><tr><td>\(\sin(x)\)</td><td>\(\cos(x)\)</td><td>Trigonométrica básica.</td></tr><tr><td>\(\cos(x)\)</td><td>\(-\sin(x)\)</td><td>Ojo con el signo negativo.</td></tr><tr><td>\(uv\)</td><td>\(u'v+uv'\)</td><td>Producto.</td></tr><tr><td>\(u/v\)</td><td>\((u'v-uv')/v^2\)</td><td>Cociente.</td></tr></tbody></table></div></div></div><div class="col-lg-4"><div class="panel-card h-100"><h4>Ejemplo con SymPy</h4><div class="code-card"><pre>import sympy as sp
+x = sp.symbols('x')
+f = x**3 + 2*x
+print(sp.diff(f, x))</pre></div><p class="mt-3">Resultado: \(3x^2+2\)</p><a class="btn btn-primary" href="/sympy-lab">Probar en SymPy Lab</a></div></div></div>
+{% endblock %}

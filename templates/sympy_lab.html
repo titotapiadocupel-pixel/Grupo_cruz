@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}SymPy Lab | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="section-head sympy-head">
+  <span class="theory-kicker"><i class="bi bi-cpu me-2"></i>Laboratorio simbólico</span>
+  <h1>SymPy Lab</h1>
+  <p>Prueba derivadas, integrales, simplificación, factorización, solución de ecuaciones y conversión a LaTeX. Este módulo explica cómo trabaja el motor matemático del proyecto.</p>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="panel-card sticky-lg-top" style="top:100px">
+      <h4>Operación simbólica</h4>
+      <form method="POST" class="sympy-form">
+        <label class="form-label">Botón / operación</label>
+        <div class="operation-grid mb-3">
+          <label><input type="radio" name="operacion" value="derivar" checked> <span><i class="bi bi-arrow-up-right"></i>Derivar</span></label>
+          <label><input type="radio" name="operacion" value="integrar"> <span><i class="bi bi-braces"></i>Integrar</span></label>
+          <label><input type="radio" name="operacion" value="simplificar"> <span><i class="bi bi-magic"></i>Simplificar</span></label>
+          <label><input type="radio" name="operacion" value="expandir"> <span><i class="bi bi-arrows-expand"></i>Expandir</span></label>
+          <label><input type="radio" name="operacion" value="factorizar"> <span><i class="bi bi-diagram-2"></i>Factorizar</span></label>
+          <label><input type="radio" name="operacion" value="resolver"> <span><i class="bi bi-check2-square"></i>Resolver</span></label>
+          <label><input type="radio" name="operacion" value="latex"> <span><i class="bi bi-filetype-tex"></i>LaTeX</span></label>
+        </div>
+        <label class="form-label">Expresión izquierda</label>
+        <input class="form-control form-control-lg mb-3" name="expresion" value="x**3 + 2*x**2 + 3*x + 4" required>
+        <div class="row g-2">
+          <div class="col-4"><label class="form-label">Variable</label><select name="variable" class="form-select"><option>x</option><option>y</option><option>t</option></select></div>
+          <div class="col-4"><label class="form-label">Límite a</label><input name="limite_a" class="form-control" placeholder="0"></div>
+          <div class="col-4"><label class="form-label">Límite b</label><input name="limite_b" class="form-control" placeholder="3"></div>
+        </div>
+        <label class="form-label mt-3">Lado derecho si vas a resolver</label>
+        <input class="form-control mb-3" name="ecuacion_derecha" value="0">
+        <button class="btn btn-warning btn-lg w-100"><i class="bi bi-play-fill me-2"></i>Ejecutar con SymPy</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="panel-card mb-4">
+      <h4>¿Qué tanto hace SymPy aquí?</h4>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="capability-card"><i class="bi bi-arrow-down-up"></i><strong>diff()</strong><span>derivadas parciales y ordinarias</span></div></div>
+        <div class="col-md-4"><div class="capability-card"><i class="bi bi-braces"></i><strong>integrate()</strong><span>integrales indefinidas y definidas</span></div></div>
+        <div class="col-md-4"><div class="capability-card"><i class="bi bi-filetype-tex"></i><strong>latex()</strong><span>formato matemático profesional</span></div></div>
+      </div>
+    </div>
+    {% if resultado %}
+    <div class="panel-card result-animate">
+      <h4>Resultado</h4>
+      <p><strong>Entrada:</strong></p>
+      <div class="formula latex-formula">\( {{ resultado.latex_entrada }} \)</div>
+      <p><strong>Salida:</strong></p>
+      <div class="formula latex-formula">\( {{ resultado.latex_resultado }} \)</div>
+      <p><strong>Texto plano:</strong> <code>{{ resultado.resultado }}</code></p>
+      <h5>Pasos ejecutados</h5>
+      <ol class="steps-list">
+        {% for p in resultado.pasos %}<li>{{ p }}</li>{% endfor %}
+      </ol>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-cpu display-4"></i>
+      <h4>Ejecuta una operación</h4>
+      <p>Usa los botones para ver cómo Python y SymPy procesan una expresión simbólica.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

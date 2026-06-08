@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Gráficas | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card visual-hero">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-bar-chart-line me-2"></i>Visualización matemática</span>
+    <h1>Gráficas del proyecto</h1>
+    <p>Esta sección reúne las visualizaciones 2D y 3D usadas para comprender modelos diferenciales. Cada gráfica tiene una función: mostrar crecimiento, decaimiento, temperatura, campo de direcciones, superficie, curva de nivel o comportamiento dinámico.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/modelos-visuales"><i class="bi bi-box me-2"></i>Visual Lab</a>
+      <a class="btn btn-outline-light btn-lg" href="/laboratorio-fenomenos"><i class="bi bi-flask me-2"></i>Laboratorio</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel"><div class="mini-orbit"></div><h4 class="fw-bold">Idea</h4><p class="mb-0">Una fórmula se entiende mejor cuando se observa su forma, tendencia y comportamiento.</p></div>
+</section>
+
+<section class="mb-5 reveal-card">
+  <div class="section-head"><h2>Gráficas 2D principales</h2><p>Modelos temporales y campos básicos para interpretar ecuaciones diferenciales.</p></div>
+  <div class="row g-4">
+    {% set graficas=[
+      ('Decaimiento Carbono-14','grafica_c14.png','Muestra cómo disminuye el porcentaje restante con el tiempo.'),
+      ('Crecimiento poblacional','grafica_poblacion.png','Representa aumento exponencial proporcional.'),
+      ('Enfriamiento de Newton','grafica_enfriamiento.png','Muestra cómo la temperatura se acerca al ambiente.'),
+      ('Función potencial exacta','grafica_exacta_potencial.png','Curvas de nivel de F(x,y)=C.'),
+      ('Campo no exacto','grafica_no_exacta_campo.png','Visualiza un campo asociado a M=y, N=2x.'),
+      ('Mezclas','grafica_mezclas.png','La cantidad de sal tiende a un valor límite.'),
+      ('Capacitor RC','grafica_capacitor.png','La carga disminuye exponencialmente.'),
+      ('Presión barométrica','grafica_presion_barometrica.png','Modelo exponencial de presión con la altura.'),
+      ('Oscilador amortiguado','grafica_oscilador_amortiguado.png','Movimiento que pierde amplitud con el tiempo.'),
+      ('Mapa de calor 2D','grafica_mapa_calor.png','Distribución visual de temperatura en una región.'),
+      ('Campo no exacto detallado','grafica_campo_no_exacta_detallado.png','Campo diferencial útil para comparar M y N.')
+    ] %}
+    {% for titulo,img,desc in graficas %}
+    <div class="col-md-6 col-xl-4"><div class="panel-card h-100 reveal-card"><img src="{{ url_for('static', filename='img/graficas/' ~ img) }}" class="img-fluid rounded-4 mb-3"><h4 class="fw-bold">{{titulo}}</h4><p class="text-muted">{{desc}}</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mb-5 reveal-card">
+  <div class="section-head"><h2>Visualizaciones 3D y campos avanzados</h2><p>Apoyo visual para superficies, potenciales, métodos numéricos y sistemas dinámicos.</p></div>
+  <div class="row g-4">
+    {% set visuales=[
+      ('Superficie 3D','superficie_3d.png','Función de dos variables representada como relieve.'),
+      ('Superficie tipo silla','superficie_silla.png','Ejemplo de comportamiento con subida y bajada según la dirección.'),
+      ('Superficie potencial exacta','superficie_potencial_exacta.png','Muestra una función potencial F(x,y) como superficie.'),
+      ('Superficie de calor','superficie_calor_3d.png','Distribución tridimensional de temperatura.'),
+      ('Campo logístico','campo_logistico.png','Campo de direcciones con soluciones que se estabilizan.'),
+      ('Euler vs exacta','euler_vs_exacta.png','Compara aproximación numérica con solución analítica.'),
+      ('Retrato de fase','retrato_fase_amortiguado.png','Sistema dinámico tipo masa-resorte amortiguado.'),
+      ('Familia de decaimiento','familia_decaimiento.png','Varias soluciones exponenciales para diferentes condiciones iniciales.'),
+      ('Curvas y gradiente','curvas_gradiente.png','Curvas de nivel junto con el campo gradiente.'),
+      ('Atractor de Rössler','rossler.png','Trayectoria 3D de un sistema dinámico no lineal.')
+    ] %}
+    {% for titulo,img,desc in visuales %}
+    <div class="col-md-6 col-xl-4"><div class="visual-card h-100 reveal-card"><img src="{{ url_for('static', filename='img/visual_lab/' ~ img) }}"><div class="visual-card-body"><h4>{{titulo}}</h4><p>{{desc}}</p></div></div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Cómo se interpretan las gráficas</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Eje horizontal</strong><p>Identifica si representa tiempo, altura, posición o variable independiente.</p></div>
+    <div><span>2</span><strong>Eje vertical</strong><p>Observa la cantidad que cambia: temperatura, presión, población o concentración.</p></div>
+    <div><span>3</span><strong>Tendencia</strong><p>Revisa si crece, decae, se estabiliza u oscila.</p></div>
+    <div><span>4</span><strong>Modelo</strong><p>Relaciona la forma de la curva con la ecuación diferencial.</p></div>
+    <div><span>5</span><strong>Interpretación</strong><p>Explica el resultado usando palabras del fenómeno.</p></div>
+    <div><span>6</span><strong>Verificación</strong><p>Compara si la gráfica tiene sentido con el resultado matemático.</p></div>
+  </div>
+</section>
+{% endblock %}

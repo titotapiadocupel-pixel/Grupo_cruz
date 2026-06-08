@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Teoría ampliada | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="theory-hero mb-4">
+  <span class="theory-kicker"><i class="bi bi-mortarboard me-2"></i>Aprendizaje guiado con Python, SymPy y LaTeX</span>
+  <h1>Teoría de ecuaciones diferenciales explicada paso a paso</h1>
+  <p>Esta sección no está pensada para memorizar fórmulas: está diseñada para que el estudiante entienda qué representa cada modelo, por qué se usa y cómo Python puede verificar el procedimiento.</p>
+  <div class="theory-actions">
+    <a href="/derivadas" class="btn btn-warning fw-bold"><i class="bi bi-arrow-up-right me-2"></i>Derivadas básicas</a>
+    <a href="/integrales" class="btn btn-light fw-bold"><i class="bi bi-symbol-integral me-2"></i>Integrales básicas</a>
+    <a href="/solver" class="btn btn-outline-light fw-bold"><i class="bi bi-cpu me-2"></i>Solver diferencial</a>
+    <a href="/biblioteca" class="btn btn-outline-light fw-bold"><i class="bi bi-file-earmark-pdf me-2"></i>Biblioteca</a>
+  </div>
+</section>
+
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">0. Ruta rápida antes de resolver</h2>
+  <p>Para que el aprendizaje sea ordenado, ChronoCarbon propone una ruta sencilla: comprender para qué sirve el modelo, aprender a escribir expresiones en SymPy, resolver con pasos, verificar el resultado y practicar con misiones.</p>
+  <div class="row g-3">
+    <div class="col-md-3"><a class="btn btn-outline-dark w-100 h-100 py-3" href="/para-que-sirve"><i class="bi bi-compass me-2"></i>¿Para qué sirve?</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-dark w-100 h-100 py-3" href="/sympy-info"><i class="bi bi-cpu me-2"></i>SymPy explicado</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-dark w-100 h-100 py-3" href="/antes-sympy"><i class="bi bi-keyboard me-2"></i>Escritura correcta</a></div>
+    <div class="col-md-3"><a class="btn btn-outline-dark w-100 h-100 py-3" href="/verificador"><i class="bi bi-check2-circle me-2"></i>Verificar solución</a></div>
+  </div>
+</section>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-3"><div class="panel-card h-100 theory-card-accent"><div class="theory-icon"><i class="bi bi-question-circle"></i></div><h4>¿Qué es una ED?</h4><p>Una ecuación diferencial relaciona una función desconocida con una o varias de sus derivadas. Es una forma matemática de describir cambio.</p><div class="formula">\(\frac{dy}{dx}=f(x,y)\)</div></div></div>
+  <div class="col-lg-3"><div class="panel-card h-100 theory-card-accent"><div class="theory-icon"><i class="bi bi-diagram-3"></i></div><h4>Modelo matemático</h4><p>Un modelo traduce un fenómeno real a ecuaciones. Primero se identifican variables, luego supuestos y finalmente una ecuación.</p><div class="formula">Hipótesis → ED → solución</div></div></div>
+  <div class="col-lg-3"><div class="panel-card h-100 theory-card-accent"><div class="theory-icon"><i class="bi bi-code-square"></i></div><h4>Python + SymPy</h4><p>Python ejecuta la lógica del sistema y SymPy calcula derivadas, integrales, simplificaciones, soluciones y expresiones LaTeX.</p><div class="formula">diff(), integrate(), dsolve()</div></div></div>
+  <div class="col-lg-3"><div class="panel-card h-100 theory-card-accent"><div class="theory-icon"><i class="bi bi-controller"></i></div><h4>Aprendizaje por misiones</h4><p>El juego convierte cada tema en un reto: se responde, se recibe retroalimentación y se aprende del error.</p><div class="formula">Intentar → corregir → aprender</div></div></div>
+</div>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">1. Clasificación básica</h2>
+  <p>Antes de resolver una ecuación diferencial conviene clasificarla. Esto ayuda a escoger el método correcto y evita resolver “a ciegas”.</p>
+  <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Criterio</th><th>Pregunta guía</th><th>Ejemplo</th><th>Interpretación</th></tr></thead><tbody>
+    <tr><td>Tipo</td><td>¿Usa derivadas ordinarias o parciales?</td><td>\(\frac{dy}{dx}\)</td><td>EDO: una variable independiente.</td></tr>
+    <tr><td>Orden</td><td>¿Cuál es la derivada más alta?</td><td>\(y''+y=0\)</td><td>Segundo orden.</td></tr>
+    <tr><td>Linealidad</td><td>¿La función y sus derivadas aparecen en primer grado?</td><td>\(y'+2y=x\)</td><td>Lineal de primer orden.</td></tr>
+    <tr><td>Forma diferencial</td><td>¿Está como Mdx + Ndy = 0?</td><td>\(M(x,y)dx+N(x,y)dy=0\)</td><td>Se puede revisar exactitud.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">2. Carbono-14: modelo de decaimiento</h2>
+  <p>El Carbono-14 se usa para estimar la antigüedad de restos orgánicos. El modelo parte de una idea sencilla: mientras más cantidad queda, más cantidad se desintegra por unidad de tiempo.</p>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+      <div class="formula">\[\frac{dN}{dt}=-kN\]</div>
+      <ol class="steps-list">
+        <li><strong>Variable:</strong> \(N(t)\) representa la cantidad de C-14 en el tiempo.</li>
+        <li><strong>Supuesto:</strong> la razón de cambio es proporcional a la cantidad restante.</li>
+        <li><strong>Solución:</strong> \(N(t)=N_0e^{-kt}\).</li>
+        <li><strong>Vida media:</strong> si queda el 50%, entonces \(k=\frac{\ln(2)}{5730}\).</li>
+        <li><strong>Edad:</strong> si queda una proporción \(p\), entonces \(t=\frac{-\ln(p)}{k}\).</li>
+      </ol>
+      <div class="example-box"><strong>Ejemplo:</strong> si una muestra conserva el 35% de C-14, entonces \(p=0.35\). Con \(k=\ln(2)/5730\), la edad es aproximadamente 8682.83 años.</div>
+    </div>
+    <div class="col-lg-5"><img class="img-fluid rounded-4 shadow-sm" src="{{ url_for('static', filename='img/graficas/grafica_c14.png') }}" alt="Gráfica C-14"></div>
+  </div>
+  <h5 class="fw-bold mt-4">Tips rápidos</h5>
+  <ul><li>El porcentaje siempre se convierte a decimal: 35% = 0.35.</li><li>Si queda 50%, la edad debe aproximarse a 5730 años.</li><li>Mientras menor sea el porcentaje restante, más antigua es la muestra.</li></ul>
+</section>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">3. Ecuaciones exactas</h2>
+  <p>Una ecuación exacta tiene una función potencial \(F(x,y)\). Esto significa que el problema puede verse como una especie de mapa: las soluciones son curvas de nivel de esa función.</p>
+  <div class="formula">\[M(x,y)dx+N(x,y)dy=0\]</div>
+  <div class="formula">\[\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}\]</div>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+      <h5 class="fw-bold">Procedimiento explicado como estudiante</h5>
+      <ol class="steps-list"><li>Identifica \(M\): es la expresión que acompaña a \(dx\).</li><li>Identifica \(N\): es la expresión que acompaña a \(dy\).</li><li>Calcula \(M_y\): deriva \(M\) respecto a \(y\).</li><li>Calcula \(N_x\): deriva \(N\) respecto a \(x\).</li><li>Si son iguales, la ecuación es exacta.</li><li>Integra \(M\) respecto a \(x\) para construir \(F(x,y)\).</li><li>Ajusta la parte faltante con una función \(g(y)\).</li></ol>
+      <div class="example-box"><strong>Ejemplo:</strong> \(M=2xy+3\), \(N=x^2+4y\). Entonces \(M_y=2x\) y \(N_x=2x\). Como coinciden, es exacta. Una solución es \(x^2y+3x+2y^2=C\).</div>
+    </div>
+    <div class="col-lg-5"><img class="img-fluid rounded-4 shadow-sm" src="{{ url_for('static', filename='img/graficas/grafica_exacta_potencial.png') }}" alt="Potencial exacta"></div>
+  </div>
+</section>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">4. Ecuaciones no exactas y factor integrante</h2>
+  <p>Una ecuación no exacta no cumple directamente la condición de exactitud. En ChronoCarbon la tratamos como un modelo “descalibrado” que puede corregirse multiplicando por un factor integrante.</p>
+  <div class="formula">\[\frac{\partial M}{\partial y}\neq\frac{\partial N}{\partial x}\]</div>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+      <h5 class="fw-bold">Proceso de corrección</h5>
+      <ol class="steps-list"><li>Primero se verifica si es exacta.</li><li>Si no es exacta, se prueba un factor \(\mu(x)\).</li><li>Si no funciona, se prueba un factor \(\mu(y)\).</li><li>Si se encuentra, se multiplica toda la ecuación.</li><li>La nueva ecuación se resuelve como exacta.</li></ol>
+      <div class="formula">\[\mu(x)=e^{\int f(x)dx}\quad\text{o}\quad\mu(y)=e^{\int g(y)dy}\]</div>
+      <div class="example-box"><strong>Ejemplo:</strong> para \(M=y\), \(N=2x\), se tiene \(M_y=1\), \(N_x=2\). Como son diferentes, no es exacta. El sistema intenta buscar \(\mu(x)\) o \(\mu(y)\).</div>
+    </div>
+    <div class="col-lg-5"><img class="img-fluid rounded-4 shadow-sm" src="{{ url_for('static', filename='img/graficas/grafica_no_exacta_campo.png') }}" alt="Campo no exacta"></div>
+  </div>
+</section>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">5. Modelos aplicados que sí sirven para aprender</h2>
+  <div class="row g-3">
+    {% set modelos=[('Crecimiento poblacional','\\frac{dP}{dt}=kP','Cuando una población aumenta proporcionalmente a su tamaño.'),('Enfriamiento de Newton','\\frac{dT}{dt}=k(T-T_m)','Cuando un cuerpo cambia temperatura según el ambiente.'),('Mezclas','\\frac{dA}{dt}=R_{entra}-R_{sale}','Cuando entra y sale fluido en un tanque.'),('Interés continuo','\\frac{dS}{dt}=rS','Cuando el capital crece proporcionalmente al valor presente.'),('Medicamento','\\frac{dC}{dt}=-kC','Cuando una sustancia se elimina del cuerpo.'),('Circuito RC','\\frac{dq}{dt}=-\\frac{1}{RC}q','Cuando un capacitor se descarga.') ] %}
+    {% for titulo, formula, desc in modelos %}<div class="col-md-4"><div class="capability-card"><i class="bi bi-graph-up"></i><strong>{{titulo}}</strong><span>{{desc}}</span><div class="latex-chip">\({{formula}}\)</div></div></div>{% endfor %}
+  </div>
+</section>
+
+<section class="panel-card mb-4">
+  <h2 class="fw-bold">6. ¿Por qué esto ayuda a estudiantes?</h2>
+  <div class="row g-3"><div class="col-md-3"><div class="phase-card"><span>1</span><strong>Diagnóstico</strong><p>El estudiante intenta resolver y el sistema observa el error.</p></div></div><div class="col-md-3"><div class="phase-card"><span>2</span><strong>Exploración</strong><p>Prueba la ecuación en SymPy y compara resultados.</p></div></div><div class="col-md-3"><div class="phase-card"><span>3</span><strong>Formalización</strong><p>Se explican fórmula, pasos y justificación matemática.</p></div></div><div class="col-md-3"><div class="phase-card"><span>4</span><strong>Transferencia</strong><p>Aplica lo aprendido en una misión o ejercicio nuevo.</p></div></div></div>
+</section>
+
+<section class="panel-card">
+  <h2 class="fw-bold">7. Errores frecuentes y observaciones</h2>
+  <div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Error</th><th>Corrección</th><th>Cómo ayuda ChronoCarbon</th></tr></thead><tbody><tr><td>Confundir M y N</td><td>M acompaña a dx; N acompaña a dy.</td><td>El solver muestra ambos valores antes de calcular.</td></tr><tr><td>Derivar respecto a la variable incorrecta</td><td>Se compara M_y con N_x.</td><td>La plataforma muestra las derivadas parciales por separado.</td></tr><tr><td>Olvidar convertir porcentajes</td><td>35% se usa como 0.35.</td><td>El módulo C-14 explica la proporción.</td></tr><tr><td>Creer que toda no exacta se resuelve igual</td><td>No siempre existe factor integrante simple.</td><td>El sistema intenta métodos y explica límites.</td></tr><tr><td>Copiar fórmula sin entender</td><td>Primero se interpreta el modelo.</td><td>La teoría se conecta con juego, gráficas y ejemplos.</td></tr></tbody></table></div>
+</section>
+{% endblock %}

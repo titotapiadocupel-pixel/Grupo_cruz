@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Manual de uso | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker"><i class="bi bi-map me-2"></i>Guía práctica</span>
+    <h1>Manual de uso de ChronoCarbon</h1>
+    <p>Este manual explica cómo recorrer el proyecto de manera ordenada. La idea es que el usuario no entre a las páginas al azar, sino que siga una ruta: aprender la teoría, practicar con herramientas, resolver modelos, verificar resultados y finalmente demostrar lo aprendido en el juego o en el reporte.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-warning btn-lg" href="/teoria">Empezar por teoría</a>
+      <a class="btn btn-outline-light btn-lg" href="/calculadora">Practicar</a>
+      <a class="btn btn-outline-light btn-lg" href="/modo-profesor">Modo profesor</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Ruta recomendada</h4>
+    <p class="mb-0">Leer → practicar → resolver → verificar → graficar → jugar → sustentar.</p>
+  </div>
+</section>
+
+<section class="panel-card mb-4 reveal-card">
+  <h2 class="fw-bold">Ruta paso a paso</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Inicio de sesión</strong><p>Permite guardar historial, progreso, respuestas, notificaciones y reportes.</p></div>
+    <div><span>2</span><strong>Teoría</strong><p>Revisa conceptos de ecuaciones diferenciales, exactas, no exactas, C-14, derivadas e integrales.</p></div>
+    <div><span>3</span><strong>Calculadora</strong><p>Practica derivadas, integrales, simplificación, factorización y conversión a LaTeX.</p></div>
+    <div><span>4</span><strong>Solver</strong><p>Resuelve modelos con SymPy y revisa los pasos generados por el sistema.</p></div>
+    <div><span>5</span><strong>Verificador</strong><p>Comprueba si una posible función potencial satisface \(F_x=M\) y \(F_y=N\).</p></div>
+    <div><span>6</span><strong>Juego</strong><p>Aplica los conceptos en misiones, puntos y retroalimentación.</p></div>
+  </div>
+</section>
+
+<section class="row g-4 mb-4">
+  <div class="col-lg-4"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-bezier"></i></div><h4>Si vas a resolver exactas</h4><p>Primero repasa derivadas parciales e integrales. Luego entra a Exactas, identifica M y N, ejecuta el análisis y revisa el paso a paso.</p><a class="btn btn-outline-dark" href="/exactas">Ir a Exactas</a></div></div>
+  <div class="col-lg-4"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-tools"></i></div><h4>Si vas a resolver no exactas</h4><p>Recuerda que el sistema busca factores integrantes simples. Si no encuentra uno, revisa la escritura o intenta otro método.</p><a class="btn btn-outline-dark" href="/no-exactas">Ir a No exactas</a></div></div>
+  <div class="col-lg-4"><div class="feature-deep-card h-100 reveal-card"><div class="feature-icon"><i class="bi bi-radioactive"></i></div><h4>Si vas a usar Carbono-14</h4><p>Define si quieres calcular edad o porcentaje. Revisa la vida media y analiza la gráfica de decaimiento.</p><a class="btn btn-outline-dark" href="/carbono14">Ir a Carbono-14</a></div></div>
+</section>
+
+<section class="panel-card reveal-card">
+  <h2 class="fw-bold">Consejos para usarlo sin errores</h2>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6"><div class="mini-info h-100"><strong>Escribe con sintaxis de SymPy</strong><br><small>Usa <code>*</code> para multiplicar y <code>**</code> para potencias.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>No confundas M y N</strong><br><small>M acompaña a <code>dx</code> y N acompaña a <code>dy</code>.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>Consulta la biblioteca</strong><br><small>Usa los libros como apoyo, no solo como archivos guardados.</small></div></div>
+    <div class="col-md-6"><div class="mini-info h-100"><strong>Verifica antes de presentar</strong><br><small>Usa pruebas del sistema y verificador para demostrar que el resultado es coherente.</small></div></div>
+  </div>
+</section>
+{% endblock %}

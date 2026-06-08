@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Biblioteca inteligente | ChronoCarbon{% endblock %}
+{% block content %}
+<section class="learning-hero mb-4 reveal-card">
+  <div>
+    <span class="theory-kicker">Fuentes, apoyo y lectura guiada</span>
+    <h1>Biblioteca inteligente</h1>
+    <p>Esta sección no se pensó como un simple lugar para guardar PDF. Su propósito es orientar al estudiante: qué libro revisar, qué tema buscar, qué páginas pueden servirle y cómo conectar esa lectura con los módulos del proyecto. La biblioteca también ayuda a sustentar el trabajo porque muestra de dónde sale la teoría y cómo se apoya cada parte del sistema.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="/biblioteca" class="btn btn-warning btn-lg"><i class="bi bi-plus-circle me-2"></i>Añadir PDF</a>
+      <a href="#mapa" class="btn btn-outline-light btn-lg"><i class="bi bi-diagram-3 me-2"></i>Ver ruta de lectura</a>
+      <a href="#python" class="btn btn-outline-light btn-lg"><i class="bi bi-cpu me-2"></i>Bibliotecas de Python</a>
+    </div>
+  </div>
+  <div class="hero-learning-panel">
+    <div class="mini-orbit"></div>
+    <h4 class="fw-bold">Qué hace diferente a esta biblioteca</h4>
+    <p class="mb-0">Cada recurso se relaciona con un tema, una aplicación, un módulo del proyecto y una necesidad de aprendizaje concreta. La idea es pasar de “tengo un PDF” a “sé para qué me sirve”.</p>
+  </div>
+</section>
+
+<div class="modern-notice pulse-soft mb-4 reveal-card">
+  <i class="bi bi-book"></i>
+  <div><strong>Objetivo académico:</strong><p class="mb-0">Ayudar al estudiante a saber qué debe leer antes de resolver, qué fuente puede usar para justificar una explicación y qué material le conviene consultar si se equivoca en un tema.</p></div>
+</div>
+
+<div class="row g-4 mb-4 reveal-card">
+  {% set categorias = [
+    ('Cálculo diferencial','Apoya reglas de derivación, derivadas parciales, interpretación de la razón de cambio y preparación para ecuaciones diferenciales.','Purcell, Stewart, Larson','Derivadas, SymPy Lab, Solver'),
+    ('Cálculo integral','Refuerza primitivas, tablas, sustitución, integración por partes, teorema fundamental y aplicaciones.','Universidad de Nariño, UNED, Purcell','Integrales, Exactas, Taller'),
+    ('Ecuaciones diferenciales','Presenta modelos de crecimiento, decaimiento, separación de variables, exactas, lineales y aplicaciones reales.','Zill, Edwards & Penney, Boyce & DiPrima','Solver, Juego, Taller'),
+    ('Exactas y factores integrantes','Permite estudiar función potencial, criterio de exactitud, dominios y transformación de ecuaciones no exactas.','UNAB, ED1L3, Zill','Exactas, No exactas, Verificador'),
+    ('Modelado matemático','Conecta el lenguaje matemático con fenómenos reales como Carbono-14, poblaciones, mezclas, circuitos o medicamentos.','Zill, Purcell, Edwards & Penney','Carbono-14, Gráficas, Taller'),
+    ('Python científico','Explica el papel de SymPy, Matplotlib, NumPy, SciPy y pandas dentro de una plataforma educativa y matemática.','Documentación oficial, guías y ejemplos','Calculadora, Gráficas, Biblioteca, Reportes')
+  ] %}
+  {% for titulo, descripcion, fuentes, modulos in categorias %}
+  <div class="col-xl-4 col-md-6">
+    <div class="feature-deep-card h-100">
+      <div class="feature-icon"><i class="bi bi-journal-code"></i></div>
+      <h4>{{ titulo }}</h4>
+      <p>{{ descripcion }}</p>
+      <div class="book-meta"><strong>Fuentes recomendadas:</strong><br>{{ fuentes }}</div>
+      <div class="glossary-warning"><strong>Se relaciona con:</strong> {{ modulos }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="panel-card mb-4 reveal-card" id="mapa">
+  <span class="theory-kicker">Ruta de lectura sugerida</span>
+  <h2 class="fw-bold">¿Qué leer según lo que quiero resolver?</h2>
+  <p>La biblioteca funciona mejor cuando no se consulta al azar. Esta tabla orienta al estudiante para que llegue al material adecuado según su necesidad.</p>
+  <div class="table-responsive mt-3">
+    <table class="table table-hover align-middle use-table">
+      <thead><tr><th>Necesidad</th><th>Material recomendado</th><th>Después practicar en</th><th>Qué debería comprender</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No entiendo derivadas parciales</strong></td><td>Capítulos de cálculo diferencial y ejercicios básicos de derivación.</td><td>Derivadas, SymPy Lab</td><td>Que \(M_y\) significa derivar \(M\) respecto a \(y\).</td></tr>
+        <tr><td><strong>No sé integrar para hallar F(x,y)</strong></td><td>Integrales inmediatas, sustitución y propiedades básicas.</td><td>Integrales, Exactas</td><td>Que la integral permite construir la función potencial.</td></tr>
+        <tr><td><strong>Quiero resolver exactas</strong></td><td>UNAB, ED1L3 y secciones de ecuaciones exactas.</td><td>Exactas, Verificador</td><td>Que si \(M_y=N_x\), existe una solución implícita.</td></tr>
+        <tr><td><strong>Quiero resolver no exactas</strong></td><td>Secciones de factores integrantes y ejemplos trabajados.</td><td>No exactas, Solver</td><td>Que el factor integrante cambia la ecuación para volverla exacta.</td></tr>
+        <tr><td><strong>Quiero entender Carbono-14</strong></td><td>Decaimiento exponencial, logaritmos y vida media.</td><td>Carbono-14, Gráficas</td><td>Que la edad se obtiene a partir del porcentaje restante.</td></tr>
+        <tr><td><strong>Quiero justificar la parte técnica</strong></td><td>SymPy, Flask, Matplotlib, NumPy, SciPy y pandas.</td><td>SymPy Info, Reportes, Biblioteca</td><td>Qué papel cumple cada biblioteca dentro del sistema.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel-card mb-4 reveal-card" id="python">
+  <span class="theory-kicker">Bibliotecas de Python</span>
+  <h2 class="fw-bold">Herramientas que conviene instalar y usar en el proyecto</h2>
+  <p>Además de los libros, el proyecto también se apoya en bibliotecas de Python. Tenerlas instaladas deja el sistema mejor preparado para resolver, graficar, organizar datos y crecer a futuro.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>NumPy</strong><br><small>Sirve para arreglos, vectores, matrices y evaluación numérica rápida de funciones.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>SciPy</strong><br><small>Ayuda con métodos numéricos, especialmente cuando una ecuación no se resuelve fácilmente de forma simbólica.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>pandas</strong><br><small>Permite organizar historiales, reportes, tablas de resultados y análisis del progreso del estudiante.</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-info h-100"><strong>Matplotlib</strong><br><small>Se usa para las gráficas de crecimiento, decaimiento, mezcla, temperatura y otros modelos.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>SymPy</strong><br><small>Es la base del cálculo simbólico y del trabajo con ecuaciones, derivadas, integrales y LaTeX.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>Flask</strong><br><small>Se encarga de la parte web del sistema: formularios, rutas, plantillas, sesiones y navegación.</small></div></div>
+    <div class="col-md-6 col-xl-4"><div class="mini-info h-100"><strong>python-dotenv</strong><br><small>Facilita el manejo de variables de entorno y configuración del proyecto.</small></div></div>
+  </div>
+  <div class="code-card mt-4"><pre><code>py -m pip install flask sympy matplotlib numpy scipy pandas mysql-connector-python python-dotenv</code></pre></div>
+</div>
+
+<div class="panel-card mb-4 reveal-card">
+  <span class="theory-kicker">Bibliografía útil para seguir creciendo</span>
+  <h2 class="fw-bold">Fuentes que vale la pena agregar</h2>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6"><div class="mini-info"><strong>Zill — Ecuaciones diferenciales con aplicaciones de modelado</strong><br><small>Muy útil para crecimiento, decaimiento, mezclas, exactas, no exactas y construcción de modelos.</small></div></div>
+    <div class="col-md-6"><div class="mini-info"><strong>Edwards &amp; Penney — Ecuaciones diferenciales</strong><br><small>Excelente para problemas con valor inicial, interpretación de soluciones y ejemplos aplicados.</small></div></div>
+    <div class="col-md-6"><div class="mini-info"><strong>Boyce &amp; DiPrima — Ecuaciones diferenciales</strong><br><small>Da más rigor teórico y ayuda a fundamentar el proyecto con una fuente sólida.</small></div></div>
+    <div class="col-md-6"><div class="mini-info"><strong>Documentación oficial de SymPy, SciPy y Matplotlib</strong><br><small>Sirve para justificar el funcionamiento técnico del sistema y de las gráficas.</small></div></div>
+  </div>
+</div>
+
+<div class="panel-card reveal-card">
+  <span class="theory-kicker">Cómo registrar un libro nuevo</span>
+  <h2 class="fw-bold">Ficha recomendada para que la biblioteca sea útil de verdad</h2>
+  <div class="learning-timeline wide mt-3">
+    <div><span>1</span><strong>Título y autor</strong><p>Identifica claramente la fuente que respalda la información.</p></div>
+    <div><span>2</span><strong>Tema principal</strong><p>Ubica si el libro sirve para derivadas, integrales, exactas, C-14, SymPy o modelado.</p></div>
+    <div><span>3</span><strong>Páginas importantes</strong><p>Señala dónde están la definición, la fórmula o el ejemplo útil.</p></div>
+    <div><span>4</span><strong>Uso dentro del proyecto</strong><p>Explica si apoya teoría, solver, juego, reporte o sustentación.</p></div>
+    <div><span>5</span><strong>Ejemplo relacionado</strong><p>No hace falta copiar literal: basta crear un ejemplo propio inspirado en el tema.</p></div>
+    <div><span>6</span><strong>Valor para el estudiante</strong><p>Describe qué comprenderá mejor el usuario si consulta ese material.</p></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>showToast('Biblioteca inteligente cargada: ahora organiza libros, lecturas y bibliotecas de Python.','success'),600));</script>
+{% endblock %}
